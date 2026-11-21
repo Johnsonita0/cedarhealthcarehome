@@ -3,6 +3,7 @@
   "outputDirectory": "dist",
   "devCommand": "npm run dev",
   "rewrites": [
+    { "source": "/birthday", "destination": "/index.html" },
     { "source": "/admin", "destination": "/index.html" },
     { "source": "/admin/:path*", "destination": "/index.html" },
     { "source": "/verify", "destination": "/verify.html" },
@@ -11,6 +12,10 @@
     { "source": "/terms", "destination": "/terms.html" }
   ],
   "headers": [
+    {
+      "source": "/birthday",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+    },
     {
       "source": "/assets/(.*)",
       "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
