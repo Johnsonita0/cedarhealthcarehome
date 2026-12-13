@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import AOS from 'aos'
 import 'aos/dist/aos.css'
-import { Brand, FormStatus, Icon, PortalLink, SearchableSelect } from '../components/UI.jsx'
+import { Brand, FormStatus, Icon, PortalLink, PublicMobileNav, SearchableSelect } from '../components/UI.jsx'
 import { defaultSiteContent } from '../data/adminDefaults.js'
 import { useToast } from '../components/ToastProvider.jsx'
 import { supabase } from '../supabaseClient.js'
@@ -1232,11 +1232,7 @@ function HomePage() {
         </div>
       </footer>
 
-      <nav className="mobile-nav" aria-label="Quick navigation">
-        {[['Home', '#home', 'cedar'], ['Services', '#services', 'health'], ['Stories', '#stories', 'quote'], ['FAQ', '#faq', 'spark'], ['Contact', '#contact', 'mail']].map(([label, href, icon]) => (
-          <a href={href} key={label}><Icon name={icon} size={19} /><span>{label}</span></a>
-        ))}
-      </nav>
+      <PublicMobileNav />
 
       <a
         className="desktop-whatsapp-float"

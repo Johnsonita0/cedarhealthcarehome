@@ -145,6 +145,24 @@ export function Brand({ light = false }) {
   )
 }
 
+export function PublicMobileNav() {
+  const links = [
+    ['Home', '/', 'cedar'],
+    ['About', '/about', 'leaf'],
+    ['Services', '/services', 'health'],
+    ['Careers', '/careers', 'people'],
+    ['Contact', '/contact', 'mail'],
+  ]
+
+  return (
+    <nav className="mobile-nav" aria-label="Quick navigation">
+      {links.map(([label, href, icon]) => (
+        <a href={href} key={href}><Icon name={icon} size={19} /><span>{label}</span></a>
+      ))}
+    </nav>
+  )
+}
+
 export function SiteSplash({ timed = false }) {
   const progressClass = timed ? '' : ' site-splash__progress-fill--indeterminate'
 

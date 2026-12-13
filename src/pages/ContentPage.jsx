@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Brand, FormStatus, Icon } from '../components/UI.jsx'
+import { Brand, FormStatus, Icon, PublicMobileNav } from '../components/UI.jsx'
 
 const phoneNumber = '224-204-3281'
 const phoneLink = 'tel:+12242043281'
@@ -218,6 +218,7 @@ function ContentPage() {
         )}
       </main>
       <PageFooter />
+      <PublicMobileNav />
     </>
   )
 }
