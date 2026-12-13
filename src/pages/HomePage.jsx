@@ -746,10 +746,12 @@ function HomePage() {
   }
 
   const navLinks = [
+    ['Home', '/'],
     ['About', '/about'],
     ['Services', '/services'],
     ['Careers', '/careers'],
-    ['Contact / Referrals', '/contact'],
+    ['Contact', '/contact'],
+    ['Referrals', '/referrals'],
   ]
   const carouselSlides = heroSlides.map((slide, index) => {
     if (index !== 0 || !siteContent?.hero) return slide

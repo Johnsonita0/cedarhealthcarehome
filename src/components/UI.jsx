@@ -152,6 +152,7 @@ export function PublicMobileNav() {
     ['Services', '/services', 'health'],
     ['Careers', '/careers', 'people'],
     ['Contact', '/contact', 'mail'],
+    ['Referrals', '/referrals', 'arrow'],
   ]
 
   return (

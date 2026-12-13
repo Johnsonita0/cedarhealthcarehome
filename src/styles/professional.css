@@ -212,6 +212,18 @@ body { color: var(--ink); background: #f7f9f5; }
 .content-page__form input, .content-page__form select, .content-page__form textarea { width: 100%; min-height: 48px; padding: 12px 13px; border: 1px solid #d8e3d9; border-radius: 8px; background: #fff; color: #213f2d; font: inherit; }
 .content-page__form textarea { resize: vertical; }
 .content-page__form .button { width: fit-content; margin-top: 6px; }
+.content-page__contact-list { display: grid; gap: 10px; margin: 24px 0; }
+.content-page__contact-list > a, .content-page__contact-list > div { display: flex; align-items: center; gap: 13px; padding: 14px; border: 1px solid #e1e9e3; border-radius: 10px; color: #2f684b; background: #fff; }
+.content-page__contact-list > a:hover { border-color: #b7d4be; background: #f7fbf7; }
+.content-page__contact-list strong, .content-page__contact-list small { display: block; }
+.content-page__contact-list strong { color: #284b38; font-size: 13px; }
+.content-page__contact-list small { margin-top: 3px; color: #68766e; font-size: 12px; }
+.content-page__referral-link { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+.content-page__referral-link a { display: inline-flex; align-items: center; gap: 5px; color: #24583d; font-weight: 700; }
+.content-page__section--referral { background: #f2f6ef; }
+.content-page__consent { display: flex; align-items: flex-start; gap: 10px; margin-top: 4px; line-height: 1.55; }
+.content-page__form .content-page__consent input { width: auto; min-height: 0; flex: 0 0 auto; margin: 2px 0 0; }
+.content-page__privacy-note { margin: 0; color: #68766e; font-size: 12px; line-height: 1.6; }
 @media (max-width: 900px) {
   .content-page__cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .content-page__two-column, .content-page__two-column--form { grid-template-columns: 1fr; }
