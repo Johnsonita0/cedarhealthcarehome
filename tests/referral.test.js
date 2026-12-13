@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { afterEach, test } from 'node:test'
-import handler from './referral.js'
+import handler from '../api/_request-care.js'
 
 const environmentKeys = [
   'PUBLIC_SITE_URL',
@@ -55,6 +55,7 @@ function createResponse() {
 
 function validReferral() {
   return {
+    requestType: 'referral',
     referrerName: 'Alex Referrer',
     referrerContact: 'alex@example.com',
     referrerWhatsApp: '+1 224 555 0182',

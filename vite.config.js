@@ -1,11 +1,13 @@
 import { defineConfig, loadEnv } from 'vite'
 import react from '@vitejs/plugin-react'
-import acceptCaregiverApplication from './api/accept-caregiver-application.js'
-import caregiverApplication from './api/caregiver-application.js'
-import verifyCaregiverApplication from './api/verify-caregiver-application.js'
+import acceptCaregiverApplication from './api/_accept-caregiver-application.js'
+import caregiverApplication from './api/_caregiver-application.js'
+import requestCare from './api/_request-care.js'
+import verifyCaregiverApplication from './api/_verify-caregiver-application.js'
 
 const caregiverApiHandlers = {
   '/api/caregiver-application': caregiverApplication,
+  '/api/request-care': requestCare,
   '/api/verify-caregiver-application': verifyCaregiverApplication,
   '/api/accept-caregiver-application': acceptCaregiverApplication,
 }

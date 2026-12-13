@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { afterEach, test } from 'node:test'
-import handler, { getDeviceType } from './visitor-events.js'
+import handler, { getDeviceType } from '../api/_visitor-events.js'
 
 const environmentKeys = ['PUBLIC_SITE_URL', 'PUBLIC_SITE_ALLOWED_ORIGINS', 'SUPABASE_URL', 'SUPABASE_SERVICE_ROLE_KEY']
 const previousEnvironment = Object.fromEntries(environmentKeys.map((key) => [key, process.env[key]]))

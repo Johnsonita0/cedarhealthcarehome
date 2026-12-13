@@ -1,6 +1,6 @@
 # Cedar Healthcare public website
 
-Responsive React + Vite implementation of the Cedar public website design, with a private admin console for care requests, page content, testimonials, and newsletters. Form submissions are validated and saved by server-side Vercel functions; Resend sends branded notifications when configured.
+Responsive React + Vite implementation of the Cedar public website design, with a private admin console for care requests, page content, testimonials, and newsletters. Form submissions are validated and saved by one server-side Vercel API function that dispatches to private handler modules; Resend sends branded notifications when configured.
 
 The client source is organized into `src/components/`, `src/pages/`, and `src/styles/`.
 

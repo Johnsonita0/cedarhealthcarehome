@@ -1,4 +1,4 @@
-import { enforcePublicFormSecurity, escapeHtml, getCareRequestRecipients, getResendConfig, getSupabaseConfig, insertRow, isHoneypotFilled, renderBrandedEmail, sendEmail, sendJson, validEmail } from './_shared.js'
+import { escapeHtml, getCareRequestRecipients, getResendConfig, getSupabaseConfig, insertRow, renderBrandedEmail, sendEmail, sendJson, validEmail } from './_shared.js'
 
 const allowedRelationships = new Set([
   'Family member',
@@ -28,16 +28,7 @@ function referralEmailContent(referral) {
   return `<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="border-collapse:collapse">${rows.map(([label, value]) => `<tr><td style="padding:9px 0;color:#6b7b70;font-size:13px;font-weight:bold;vertical-align:top">${escapeHtml(label)}</td><td style="padding:9px 0;color:#203529;font-size:13px;white-space:pre-wrap">${escapeHtml(value)}</td></tr>`).join('')}</table>`
 }
 
-export default async function handler(req, res) {
-  if (req.method !== 'POST') {
-    res.setHeader('Allow', 'POST')
-    return sendJson(res, 405, { error: 'Method not allowed.' })
-  }
-  if (!await enforcePublicFormSecurity(req, res, { endpoint: 'referral', maxRequests: 5, windowSeconds: 900 })) return
-
-  const body = req.body && typeof req.body === 'object' ? req.body : {}
-  if (isHoneypotFilled(body)) return sendJson(res, 200, { ok: true, notificationSent: true })
-
+export default async function handleReferral(body, res) {
   const referrerName = typeof body.referrerName === 'string' ? body.referrerName.trim() : ''
   const referrerContact = typeof body.referrerContact === 'string' ? body.referrerContact.trim() : ''
   const referrerWhatsAppInput = typeof body.referrerWhatsApp === 'string' ? body.referrerWhatsApp.trim() : ''

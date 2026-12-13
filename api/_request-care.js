@@ -1,4 +1,5 @@
 import { enforcePublicFormSecurity, escapeHtml, getCareRequestRecipients, getPublicSiteUrl, getResendConfig, getSupabaseConfig, insertRow, isHoneypotFilled, renderBrandedEmail, sendEmail, sendJson, validEmail } from './_shared.js'
+import handleReferral from './_referral.js'
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
@@ -9,6 +10,7 @@ export default async function handler(req, res) {
 
   const body = req.body && typeof req.body === 'object' ? req.body : {}
   if (isHoneypotFilled(body)) return sendJson(res, 200, { ok: true, notificationSent: true })
+  if (body.requestType === 'referral') return handleReferral(body, res)
 
   const name = typeof body.name === 'string' ? body.name.trim() : ''
   const contact = typeof body.contact === 'string' ? body.contact.trim() : ''

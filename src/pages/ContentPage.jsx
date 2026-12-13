@@ -170,10 +170,11 @@ function ReferralForm() {
     setSubmitting(true)
     setStatus({ type: 'loading', message: 'Sending your referral…' })
     try {
-      const response = await fetch('/api/referral', {
+      const response = await fetch('/api/request-care', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
+          requestType: 'referral',
           referrerName: formData.get('referrerName'),
           referrerContact: formData.get('referrerContact'),
           referrerWhatsApp: formData.get('referrerWhatsApp') || '',

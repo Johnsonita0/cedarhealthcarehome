@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { afterEach, test } from 'node:test'
-import { enforcePublicFormSecurity, getCareRequestRecipients, sendEmail } from './_shared.js'
+import { enforcePublicFormSecurity, getCareRequestRecipients, sendEmail } from '../api/_shared.js'
 
 const environmentKeys = [
   'PUBLIC_SITE_URL',
