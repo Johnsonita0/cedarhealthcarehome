@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Brand, FormStatus, Icon, PublicMobileNav } from '../components/UI.jsx'
+import { Brand, FormStatus, Icon, PublicMobileNav, SearchableSelect } from '../components/UI.jsx'
 
 const phoneNumber = '224-204-3281'
 const phoneLink = 'tel:+12242043281'
@@ -160,43 +160,36 @@ function ContactForm() {
 function ReferralForm() {
   const [status, setStatus] = useState(null)
   const [submitting, setSubmitting] = useState(false)
+  const [relationship, setRelationship] = useState('')
 
   async function handleSubmit(event) {
     event.preventDefault()
     if (submitting) return
     const form = event.currentTarget
     const formData = new FormData(form)
-    const message = [
-      `Referral for: ${formData.get('personName')}`,
-      `Relationship to referred person: ${formData.get('relationship')}`,
-      `Person referred contact: ${formData.get('personContact') || 'Not provided'}`,
-      `Support requested: ${formData.get('supportNeeds')}`,
-      `Additional context: ${formData.get('context') || 'None provided'}`,
-      'Permission to share contact details: Confirmed by the referrer',
-    ].join('\n')
-
-    if (message.length > 2000) {
-      setStatus({ type: 'error', message: 'Please shorten the details so the referral can be submitted.' })
-      return
-    }
-
     setSubmitting(true)
     setStatus({ type: 'loading', message: 'Sending your referral…' })
     try {
-      const response = await fetch('/api/request-care', {
+      const response = await fetch('/api/referral', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          name: formData.get('referrerName'),
-          contact: formData.get('referrerContact'),
-          whatsappNumber: formData.get('referrerWhatsApp') || '',
-          message,
+          referrerName: formData.get('referrerName'),
+          referrerContact: formData.get('referrerContact'),
+          referrerWhatsApp: formData.get('referrerWhatsApp') || '',
+          personName: formData.get('personName'),
+          relationship: formData.get('relationship'),
+          personContact: formData.get('personContact') || '',
+          supportNeeds: formData.get('supportNeeds'),
+          context: formData.get('context') || '',
+          consentToShare: formData.get('consent') === 'on',
           website: formData.get('website') || '',
         }),
       })
       const result = await response.json()
       if (!response.ok) throw new Error(result.error || 'Your referral could not be sent.')
       form.reset()
+      setRelationship('')
       setStatus({
         type: result.notificationSent === false ? 'notice' : 'success',
         message: result.notificationSent === false
@@ -222,14 +215,15 @@ function ReferralForm() {
       <label htmlFor="referral-person-name">Person you’re referring *</label>
       <input id="referral-person-name" name="personName" maxLength="120" required />
       <label htmlFor="referral-relationship">Your relationship to them *</label>
-      <select id="referral-relationship" name="relationship" required>
-        <option value="">Select a relationship</option>
-        <option>Family member</option>
-        <option>Friend</option>
-        <option>Healthcare professional</option>
-        <option>Community organization</option>
-        <option>Other</option>
-      </select>
+      <SearchableSelect
+        id="referral-relationship"
+        name="relationship"
+        value={relationship}
+        options={['Family member', 'Friend', 'Healthcare professional', 'Community organization', 'Other'].map((option) => ({ value: option, label: option }))}
+        onChange={setRelationship}
+        placeholder="Search relationships..."
+        required
+      />
       <label htmlFor="referral-person-contact">Their phone or email, if available</label>
       <input id="referral-person-contact" name="personContact" maxLength="160" />
       <label htmlFor="referral-support">What support may they need? *</label>

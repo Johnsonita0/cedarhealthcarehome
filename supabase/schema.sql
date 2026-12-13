@@ -12,6 +12,22 @@ create table if not exists public.care_requests (
   created_at timestamptz not null default now()
 );
 
+create table if not exists public.referrals (
+  id uuid primary key default gen_random_uuid(),
+  referrer_name text not null,
+  referrer_contact text not null,
+  referrer_whatsapp text,
+  referred_person_name text not null,
+  relationship text not null check (relationship in ('Family member', 'Friend', 'Healthcare professional', 'Community organization', 'Other')),
+  referred_person_contact text,
+  support_needs text not null,
+  additional_context text not null default '',
+  consent_to_share boolean not null check (consent_to_share = true),
+  status text not null default 'new' check (status in ('new', 'contacted', 'closed')),
+  created_at timestamptz not null default now()
+);
+create index if not exists referrals_created_at_idx on public.referrals(created_at desc);
+
 create table if not exists public.newsletter_subscribers (
   id uuid primary key default gen_random_uuid(),
   email text not null unique,
@@ -132,6 +148,7 @@ revoke all on function public.record_visitor_analytics(date, text, text, text, t
 grant execute on function public.record_visitor_analytics(date, text, text, text, text, text) to service_role;
 
 alter table public.care_requests enable row level security;
+alter table public.referrals enable row level security;
 alter table public.newsletter_subscribers enable row level security;
 alter table public.testimonial_submissions enable row level security;
 alter table public.testimonials enable row level security;
@@ -468,6 +485,7 @@ grant execute on function public.consume_api_rate_limit(text, integer, integer) 
 grant usage on schema public to anon, authenticated, service_role;
 
 revoke all on public.care_requests from public, anon, authenticated;
+revoke all on public.referrals from public, anon, authenticated;
 revoke all on public.newsletter_subscribers from public, anon, authenticated;
 revoke all on public.testimonial_submissions from public, anon, authenticated;
 revoke all on public.testimonials from public, anon, authenticated;
@@ -478,6 +496,7 @@ revoke all on public.api_rate_limits from public, anon, authenticated;
 revoke all on public.visitor_analytics from public, anon, authenticated;
 
 grant all on public.care_requests to service_role;
+grant all on public.referrals to service_role;
 grant all on public.newsletter_subscribers to service_role;
 grant all on public.testimonial_submissions to service_role;
 grant all on public.testimonials to service_role;
@@ -488,6 +507,7 @@ grant all on public.api_rate_limits to service_role;
 grant all on public.visitor_analytics to service_role;
 
 grant select, update, delete on public.care_requests to authenticated;
+grant select, update, delete on public.referrals to authenticated;
 grant select on public.newsletter_subscribers to authenticated;
 grant select, update, delete on public.testimonial_submissions to authenticated;
 grant select, insert, update, delete on public.testimonials to authenticated;
@@ -495,6 +515,7 @@ grant select, update, delete on public.caregiver_applications to authenticated;
 grant select on public.testimonials to anon;
 grant select, delete on public.visitor_analytics to authenticated;
 revoke insert on public.care_requests from anon;
+revoke insert on public.referrals from anon;
 revoke insert on public.newsletter_subscribers from anon;
 revoke insert on public.testimonial_submissions from anon;
 grant select (id, published, updated_at) on public.site_content to anon;
@@ -513,6 +534,7 @@ begin
     where schemaname = 'public'
       and tablename in (
         'care_requests',
+        'referrals',
         'newsletter_subscribers',
         'testimonial_submissions',
         'testimonials',
@@ -533,6 +555,10 @@ end;
 $$;
 
 create policy care_requests_admin_access on public.care_requests
+  for all to authenticated using (public.is_cedar_admin())
+  with check (public.is_cedar_admin());
+
+create policy referrals_admin_access on public.referrals
   for all to authenticated using (public.is_cedar_admin())
   with check (public.is_cedar_admin());
 
