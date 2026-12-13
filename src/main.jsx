@@ -11,12 +11,14 @@ const AdminPage = lazy(() => import('./pages/AdminPage.jsx'))
 const BirthdayPage = lazy(() => import('./pages/BirthdayPage.jsx'))
 const LegalPage = lazy(() => import('./pages/LegalPage.jsx'))
 const VerifyPage = lazy(() => import('./pages/VerifyPage.jsx'))
+const ContentPage = lazy(() => import('./pages/ContentPage.jsx'))
 const currentPath = window.location.pathname.replace(/\/+$/, '')
 const isHomeRoute = currentPath === ''
 const isAdminRoute = currentPath === '/admin'
 const isBirthdayRoute = currentPath === '/birthday'
 const isLegalRoute = currentPath === '/privacy' || currentPath === '/terms'
 const isVerifyRoute = currentPath === '/verify'
+const isContentRoute = ['/about', '/services', '/careers', '/contact', '/referrals'].includes(currentPath)
 
 function loadWebFonts() {
   const fontStylesheet = document.createElement('link')
@@ -74,6 +76,8 @@ function App() {
           ? <Suspense fallback={null}><VerifyPage /></Suspense>
         : isLegalRoute
           ? <Suspense fallback={null}><LegalPage /></Suspense>
+        : isContentRoute
+          ? <Suspense fallback={null}><ContentPage /></Suspense>
           : <HomePage />}
       <VisitorAnalytics />
     </ToastProvider>

@@ -139,7 +139,7 @@ export function SearchableSelect({ id, value, options, onChange, placeholder = '
 
 export function Brand({ light = false }) {
   return (
-    <a className={`brand${light ? ' brand--light' : ''}`} href="#home" aria-label="Cedar Healthcare home">
+    <a className={`brand${light ? ' brand--light' : ''}`} href="/" aria-label="Cedar Healthcare home">
       <img className="brand__logo" src={cedarLogo} alt="Cedar Healthcare, LLC" width="1066" height="368" />
     </a>
   )
