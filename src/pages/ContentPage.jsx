@@ -3,7 +3,7 @@ import { Brand, FormStatus, Icon, PublicMobileNav, SearchableSelect } from '../c
 
 const phoneNumber = '224-204-3281'
 const phoneLink = 'tel:+12242043281'
-const emailAddress = 'cedarhealthcarehome@gmail.com'
+const emailAddress = 'support@cedarhealthcarehome.com'
 
 const services = [
   ['Personal care', 'Respectful help with bathing, dressing, grooming, safe mobility, and daily routines.'],

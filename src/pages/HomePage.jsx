@@ -8,9 +8,8 @@ import { supabase } from '../supabaseClient.js'
 
 const phoneNumber = '224-204-3281'
 const phoneLink = 'tel:+12242043281'
-const emailAddress = 'cedarhealthcarehome@gmail.com'
+const emailAddress = 'support@cedarhealthcarehome.com'
 const contactEmailAddresses = [
-  'support@cedarhealthcarehome.com',
   'admin@cedarhealthcarehome.com',
   'info@cedarhealthcarehome.com',
   emailAddress,
