@@ -18,7 +18,7 @@ const isAdminRoute = currentPath === '/admin'
 const isBirthdayRoute = currentPath === '/birthday'
 const isLegalRoute = currentPath === '/privacy' || currentPath === '/terms'
 const isVerifyRoute = currentPath === '/verify'
-const isContentRoute = ['/about', '/services', '/careers', '/contact', '/referrals'].includes(currentPath)
+const isContentRoute = ['/about', '/services', '/careers', '/contact', '/referrals', '/assessment'].includes(currentPath)
 
 function loadWebFonts() {
   const fontStylesheet = document.createElement('link')

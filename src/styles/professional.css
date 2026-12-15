@@ -202,6 +202,10 @@ body { color: var(--ink); background: #f7f9f5; }
 .content-page__card svg { color: #2f684b; }
 .content-page__card h2 { margin: 24px 0 10px; color: #284b38; font-size: 20px; }
 .content-page__card p, .content-page__two-column p, .content-page__two-column li { color: #66746b; line-height: 1.75; }
+.content-page__section-heading { margin: 72px 0 28px; }
+.content-page__section-heading h2 { margin: 0; color: #284b38; font-size: clamp(30px, 4vw, 44px); line-height: 1.1; }
+.content-page__section-heading > p:last-child { max-width: 650px; color: #66746b; line-height: 1.75; }
+.content-page__founder { margin-top: 24px; }
 .content-page__two-column { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
 .content-page__two-column article { padding: 36px; border: 1px solid #e1e9e3; border-radius: 14px; background: #fff; }
 .content-page__two-column h2 { margin: 0 0 12px; color: #284b38; font-size: clamp(30px, 4vw, 44px); line-height: 1.1; }
@@ -224,6 +228,26 @@ body { color: var(--ink); background: #f7f9f5; }
 .content-page__consent { display: flex; align-items: flex-start; gap: 10px; margin-top: 4px; line-height: 1.55; }
 .content-page__form .content-page__consent input { width: auto; min-height: 0; flex: 0 0 auto; margin: 2px 0 0; }
 .content-page__privacy-note { margin: 0; color: #68766e; font-size: 12px; line-height: 1.6; }
+.assessment-form__services { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 4px 0; padding: 16px; border: 1px solid #d8e3d9; border-radius: 8px; }
+.assessment-form__services legend { padding: 0 5px; color: #234f3a; font-size: 12px; font-weight: 700; }
+.content-page__form .assessment-form__services label { display: flex; align-items: flex-start; gap: 9px; font-weight: 500; line-height: 1.5; }
+.content-page__form .assessment-form__services input { width: auto; min-height: 0; flex: 0 0 auto; margin: 3px 0 0; }
+.free-assessment-float { position: fixed; z-index: 41; right: 28px; bottom: 96px; width: 50px; height: 50px; display: grid; place-items: center; border: 1px solid rgba(255,255,255,.25); border-radius: 50%; color: #fff; background: #24583d; box-shadow: 0 8px 26px rgba(15, 69, 37, .25); transition: background .2s ease, box-shadow .2s ease, transform .2s ease; }
+.free-assessment-float:hover { color: #fff; background: #16482f; box-shadow: 0 11px 30px rgba(15, 69, 37, .32); transform: translateY(-2px); }
+.free-assessment-float:focus-visible { outline: 3px solid #d5e6bd; outline-offset: 3px; }
+.free-assessment-tooltip { position: absolute; right: 0; bottom: calc(100% + 10px); padding: 8px 11px; border: 1px solid #e1e9e3; border-radius: 7px; color: #284b38; background: #fff; box-shadow: 0 5px 18px rgba(15, 69, 37, .18); font-size: 11px; font-weight: 700; white-space: nowrap; pointer-events: none; opacity: 1; transform: translateY(0); animation: assessment-tooltip-cycle 16s linear infinite; }
+.free-assessment-float:hover .free-assessment-tooltip, .free-assessment-float:focus-visible .free-assessment-tooltip { opacity: 1; transform: translateY(0); animation: none; }
+@keyframes assessment-tooltip-cycle {
+  0%, 37% { opacity: 1; transform: translateY(0); }
+  37.5%, 100% { opacity: 0; transform: translateY(4px); }
+}
+@media (max-width: 760px) {
+  .free-assessment-float { right: 14px; bottom: calc(76px + env(safe-area-inset-bottom)); width: 46px; height: 46px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .free-assessment-tooltip { animation: none; opacity: 0; transform: translateY(4px); }
+  .free-assessment-float:hover .free-assessment-tooltip, .free-assessment-float:focus-visible .free-assessment-tooltip { opacity: 1; transform: none; }
+}
 @media (max-width: 900px) {
   .content-page__cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .content-page__two-column, .content-page__two-column--form { grid-template-columns: 1fr; }
@@ -231,9 +255,11 @@ body { color: var(--ink); background: #f7f9f5; }
 @media (max-width: 600px) {
   .content-page__hero { padding: 64px 0; }
   .content-page__section { padding: 64px 0; }
+  .content-page__section-heading { margin-top: 54px; }
   .content-page__cards { grid-template-columns: 1fr; }
   .content-page__two-column article { padding: 24px; }
   .content-page__form { padding: 20px; }
+  .assessment-form__services { grid-template-columns: 1fr; }
 }
 
 .stories { background: #fff; }

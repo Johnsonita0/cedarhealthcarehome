@@ -9,6 +9,12 @@ create table if not exists public.care_requests (
   contact text not null,
   whatsapp_number text,
   message text not null,
+  request_type text not null default 'general',
+  relationship text,
+  service_zip_code text,
+  requested_services text[] not null default '{}'::text[],
+  desired_start text,
+  additional_details text,
   created_at timestamptz not null default now()
 );
 
@@ -91,7 +97,7 @@ create index if not exists api_rate_limits_window_started_at_idx
 -- Daily aggregates contain no visitor, IP, or browser identifiers.
 create table if not exists public.visitor_analytics (
   visit_date date not null,
-  page text not null check (page in ('/', '/privacy', '/terms')),
+  page text not null check (page in ('/', '/about', '/services', '/careers', '/contact', '/referrals', '/assessment', '/privacy', '/terms')),
   section text not null default '' check (section = '' or section ~ '^[a-z0-9-]{1,60}$'),
   device_type text not null check (device_type in ('mobile', 'tablet', 'desktop')),
   country text not null check (country ~ '^[A-Z]{2}$'),
@@ -123,7 +129,7 @@ begin
     or p_device_type is null
     or p_country is null
     or p_region is null
-    or p_page not in ('/', '/privacy', '/terms')
+    or p_page not in ('/', '/about', '/services', '/careers', '/contact', '/referrals', '/assessment', '/privacy', '/terms')
     or (p_section <> '' and p_section !~ '^[a-z0-9-]{1,60}$')
     or p_device_type not in ('mobile', 'tablet', 'desktop')
     or p_country !~ '^[A-Z]{2}$'
@@ -160,7 +166,13 @@ alter table public.visitor_analytics enable row level security;
 
 alter table public.care_requests
   add column if not exists status text not null default 'new',
-  add column if not exists whatsapp_number text;
+  add column if not exists whatsapp_number text,
+  add column if not exists request_type text not null default 'general',
+  add column if not exists relationship text,
+  add column if not exists service_zip_code text,
+  add column if not exists requested_services text[] not null default '{}'::text[],
+  add column if not exists desired_start text,
+  add column if not exists additional_details text;
 alter table public.testimonial_submissions
   add column if not exists rating smallint not null default 5,
   add column if not exists location text;
@@ -222,6 +234,14 @@ alter table public.caregiver_applications
 
 create unique index if not exists caregiver_applications_reference_code_key
   on public.caregiver_applications(reference_code);
+
+update public.caregiver_applications
+set status = 'new'
+where status is null;
+alter table public.caregiver_applications
+  alter column status set default 'new',
+  alter column status set not null,
+  alter column created_at set default now();
 
 alter table public.site_content
   add column if not exists draft jsonb not null default '{}'::jsonb,
@@ -330,9 +350,19 @@ $$;
 update public.care_requests
 set status = 'new'
 where status is null;
+update public.care_requests
+set request_type = 'general'
+where request_type is null;
+update public.care_requests
+set requested_services = '{}'::text[]
+where requested_services is null;
 alter table public.care_requests
   alter column status set default 'new',
-  alter column status set not null;
+  alter column status set not null,
+  alter column request_type set default 'general',
+  alter column request_type set not null,
+  alter column requested_services set default '{}'::text[],
+  alter column requested_services set not null;
 -- Older requests have no WhatsApp value; keep it null rather than assuming
 -- their general contact detail is a WhatsApp number.
 
@@ -406,6 +436,73 @@ begin
   end if;
   if not exists (
     select 1 from pg_constraint
+    where conname = 'care_requests_request_type_check'
+      and conrelid = 'public.care_requests'::regclass
+  ) then
+    alter table public.care_requests
+      add constraint care_requests_request_type_check check (request_type in ('general', 'assessment'));
+  end if;
+  if not exists (
+    select 1 from pg_constraint
+    where conname = 'care_requests_relationship_check'
+      and conrelid = 'public.care_requests'::regclass
+  ) then
+    alter table public.care_requests
+      add constraint care_requests_relationship_check check (
+        relationship is null
+        or relationship in ('Self', 'Family member', 'Friend', 'Healthcare professional', 'Other')
+      );
+  end if;
+  if not exists (
+    select 1 from pg_constraint
+    where conname = 'care_requests_service_zip_code_check'
+      and conrelid = 'public.care_requests'::regclass
+  ) then
+    alter table public.care_requests
+      add constraint care_requests_service_zip_code_check check (
+        service_zip_code is null or service_zip_code ~ '^[0-9]{5}(-[0-9]{4})?$'
+      );
+  end if;
+  if not exists (
+    select 1 from pg_constraint
+    where conname = 'care_requests_requested_services_check'
+      and conrelid = 'public.care_requests'::regclass
+  ) then
+    alter table public.care_requests
+      add constraint care_requests_requested_services_check check (
+        cardinality(requested_services) <= 5
+        and requested_services <@ array[
+          'Personal care and daily routines',
+          'Companionship',
+          'Meal preparation',
+          'Light housekeeping and errands',
+          'Flexible or around-the-clock scheduling'
+        ]::text[]
+      );
+  end if;
+  if not exists (
+    select 1 from pg_constraint
+    where conname = 'care_requests_desired_start_check'
+      and conrelid = 'public.care_requests'::regclass
+  ) then
+    alter table public.care_requests
+      add constraint care_requests_desired_start_check check (
+        desired_start is null
+        or desired_start in ('As soon as possible', 'Within the next month', 'Planning ahead', 'Not sure')
+      );
+  end if;
+  if not exists (
+    select 1 from pg_constraint
+    where conname = 'care_requests_additional_details_check'
+      and conrelid = 'public.care_requests'::regclass
+  ) then
+    alter table public.care_requests
+      add constraint care_requests_additional_details_check check (
+        additional_details is null or char_length(additional_details) <= 1000
+      );
+  end if;
+  if not exists (
+    select 1 from pg_constraint
     where conname = 'testimonial_submissions_rating_check'
       and conrelid = 'public.testimonial_submissions'::regclass
   ) then
@@ -422,6 +519,13 @@ begin
   end if;
 end;
 $$;
+
+alter table public.visitor_analytics
+  drop constraint if exists visitor_analytics_page_check;
+alter table public.visitor_analytics
+  add constraint visitor_analytics_page_check check (
+    page in ('/', '/about', '/services', '/careers', '/contact', '/referrals', '/assessment', '/privacy', '/terms')
+  );
 
 create or replace function public.is_cedar_admin()
 returns boolean

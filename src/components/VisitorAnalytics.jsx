@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 
-const publicPages = new Set(['/', '/privacy', '/terms'])
+const publicPages = new Set(['/', '/about', '/services', '/careers', '/contact', '/referrals', '/assessment', '/privacy', '/terms'])
 
 function getPublicPage() {
   const path = window.location.pathname.replace(/\/+$/, '') || '/'

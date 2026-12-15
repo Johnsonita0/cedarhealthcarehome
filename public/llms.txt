@@ -16,6 +16,16 @@
 - How do I get started? Call +1-224-204-3281 or submit a care request through the website.
 - Can I arrange care for a family member? Yes. A family member can contact Cedar to discuss a loved one's routines, preferences, and support needs.
 
+## About Cedar
+
+- Mission: Provide compassionate, dependable, personalized home-care support that respects each person's dignity, independence, and everyday goals.
+- Values: Compassion, integrity, dignity, excellence, and reliability.
+
+## Referrals
+
+- Families, caregivers, healthcare providers, hospitals, discharge planners, social workers, case managers, and community organizations can contact Cedar about possible non-medical home-care support.
+- The online referral form is for initial, non-sensitive introductions only. Do not send diagnoses, medical records, or other protected health information.
+
 ## Service area
 
 - Chicago, Illinois
@@ -29,5 +39,10 @@
 ## Pages
 
 - [Home](https://www.cedarhealthcarehome.com/)
+- [About Cedar](https://www.cedarhealthcarehome.com/about)
+- [Services](https://www.cedarhealthcarehome.com/services)
+- [Careers](https://www.cedarhealthcarehome.com/careers)
+- [Contact](https://www.cedarhealthcarehome.com/contact)
+- [Referrals](https://www.cedarhealthcarehome.com/referrals)
 - [Privacy policy](https://www.cedarhealthcarehome.com/privacy)
 - [Terms of use](https://www.cedarhealthcarehome.com/terms)

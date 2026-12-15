@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import AOS from 'aos'
 import 'aos/dist/aos.css'
-import { Brand, FormStatus, Icon, PortalLink, PublicMobileNav, SearchableSelect } from '../components/UI.jsx'
+import { Brand, FormStatus, FreeAssessmentLink, Icon, PortalLink, PublicMobileNav, SearchableSelect } from '../components/UI.jsx'
 import { defaultSiteContent } from '../data/adminDefaults.js'
 import { useToast } from '../components/ToastProvider.jsx'
 import { supabase } from '../supabaseClient.js'
@@ -917,14 +917,14 @@ function HomePage() {
               <article className="value-card" data-aos={getCardAosAnimation('mission-card')}>
                 <span className="value-card__label">Our mission</span>
                 <h3>Care with purpose.</h3>
-                <p>To provide attentive home care that supports dignity, independence, and well-being, one person’s needs at a time.</p>
+                <p>To provide compassionate, dependable, personalized home-care support that respects each person’s dignity, independence, and everyday goals.</p>
               </article>
               <article className="value-card value-card--sage" data-aos={getCardAosAnimation('vision-card')}>
                 <span className="value-card__label">Our vision</span>
                 <h3>A brighter kind of care.</h3>
-                <p>A community where individuals and families can find dependable, compassionate support at home through every season of life.</p>
+                <p>A community where individuals and families can find trusted support at home, delivered with compassion, integrity, and respect.</p>
               </article>
-              <div className="about__signoff"><span className="about__signoff-dot" /> Rooted in compassion. Here when it matters.</div>
+              <div className="about__signoff"><span className="about__signoff-dot" /> Compassionate care. Dignified living.</div>
             </div>
           </div>
         </section>
@@ -1234,6 +1234,7 @@ function HomePage() {
       </footer>
 
       <PublicMobileNav />
+      <FreeAssessmentLink />
 
       <a
         className="desktop-whatsapp-float"

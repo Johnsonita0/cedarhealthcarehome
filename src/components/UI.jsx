@@ -1,7 +1,14 @@
-import { useId, useState } from 'react'
+import { useEffect, useId, useState } from 'react'
 import cedarLogo from '../images/logo/logo.jpeg'
 
 const clientAppUrl = import.meta.env.VITE_CLIENT_APP_URL
+const assessmentPrompts = [
+  'Take a free care assessment',
+  'Start your free care assessment',
+  'Request a free care assessment',
+  'Find home care that fits',
+  'Talk with Cedar about care',
+]
 
 export function Icon({ name, size = 22, className = '' }) {
   const common = {
@@ -161,6 +168,28 @@ export function PublicMobileNav() {
         <a href={href} key={href}><Icon name={icon} size={19} /><span>{label}</span></a>
       ))}
     </nav>
+  )
+}
+
+export function FreeAssessmentLink() {
+  const [promptIndex, setPromptIndex] = useState(0)
+
+  useEffect(() => {
+    let currentIndex = 0
+    const interval = window.setInterval(() => {
+      const offset = 1 + Math.floor(Math.random() * (assessmentPrompts.length - 1))
+      currentIndex = (currentIndex + offset) % assessmentPrompts.length
+      setPromptIndex(currentIndex)
+    }, 16000)
+
+    return () => window.clearInterval(interval)
+  }, [])
+
+  return (
+    <a className="free-assessment-float" href="/assessment" aria-label="Request a free care assessment">
+      <Icon name="health" size={20} />
+      <span className="free-assessment-tooltip" aria-hidden="true">{assessmentPrompts[promptIndex]}</span>
+    </a>
   )
 }
 

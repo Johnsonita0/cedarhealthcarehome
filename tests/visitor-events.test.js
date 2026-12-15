@@ -118,6 +118,21 @@ test('stores anonymous daily totals with coarse location and device category onl
   assert.equal(JSON.parse(requests[1].options.body).p_section, '')
 })
 
+test('accepts public content pages including the assessment page', async () => {
+  configureEnvironment()
+  const requests = []
+  setupFetch(async (url, options) => {
+    requests.push({ url, options })
+    return { ok: true, text: async () => '' }
+  })
+
+  const response = createResponse()
+  await handler(createRequest('POST', { page: '/assessment', section: '' }), response)
+
+  assert.equal(response.statusCode, 202)
+  assert.equal(JSON.parse(requests[0].options.body).p_page, '/assessment')
+})
+
 test('rejects request methods other than POST', async () => {
   configureEnvironment()
   const response = createResponse()

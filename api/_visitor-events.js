@@ -1,6 +1,6 @@
 import { enforcePublicFormSecurity, getSupabaseConfig, sendJson } from './_shared.js'
 
-const publicPages = new Set(['/', '/privacy', '/terms'])
+const publicPages = new Set(['/', '/about', '/services', '/careers', '/contact', '/referrals', '/assessment', '/privacy', '/terms'])
 const sectionPattern = /^[a-z0-9-]{1,60}$/
 
 export function getDeviceType(userAgent = '') {

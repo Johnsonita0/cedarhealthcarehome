@@ -9,6 +9,7 @@
     { "source": "/verify", "destination": "/verify.html" },
     { "source": "/verify/:path*", "destination": "/verify.html" },
     { "source": "/about", "destination": "/index.html" },
+    { "source": "/assessment", "destination": "/index.html" },
     { "source": "/services", "destination": "/index.html" },
     { "source": "/careers", "destination": "/index.html" },
     { "source": "/contact", "destination": "/index.html" },
@@ -43,6 +44,10 @@
     },
     {
       "source": "/verify/:path*",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+    },
+    {
+      "source": "/assessment",
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
     },
     {

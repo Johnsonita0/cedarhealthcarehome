@@ -69,6 +69,20 @@ function validReferral() {
   }
 }
 
+function validAssessment() {
+  return {
+    requestType: 'assessment',
+    name: 'Jordan Client',
+    contact: 'jordan@example.com',
+    whatsappNumber: '+1 224 555 0182',
+    relationship: 'Family member',
+    zipCode: '60601',
+    services: ['Companionship', 'Meal preparation'],
+    startTimeframe: 'Within the next month',
+    details: 'Please call in the afternoon.',
+  }
+}
+
 afterEach(() => {
   for (const key of environmentKeys) {
     if (previousEnvironment[key] === undefined) delete process.env[key]
@@ -140,4 +154,100 @@ test('stores structured referral details and emails the team', async () => {
   const emailRequest = requests.find(({ target }) => target.hostname === 'api.resend.com')
   assert.ok(emailRequest)
   assert.match(JSON.parse(emailRequest.options.body).subject, /new referral/i)
+})
+
+test('stores structured free assessment answers and includes them in the inbox message', async () => {
+  configureEnvironment()
+  const requests = []
+  globalThis.fetch = async (url, options) => {
+    const target = new URL(url)
+    requests.push({ target, options })
+    if (target.pathname.endsWith('/rpc/consume_api_rate_limit')) {
+      return { ok: true, json: async () => true }
+    }
+    if (target.pathname === '/rest/v1/care_requests') return { ok: true, text: async () => '' }
+    if (target.hostname === 'api.resend.com') return { ok: true }
+    assert.fail(`Unexpected request: ${target.href}`)
+  }
+
+  const response = createResponse()
+  await handler(createRequest('POST', validAssessment()), response)
+
+  assert.equal(response.statusCode, 200)
+  const insert = requests.find(({ target }) => target.pathname === '/rest/v1/care_requests')
+  assert.ok(insert)
+  assert.deepEqual(JSON.parse(insert.options.body), {
+    full_name: 'Jordan Client',
+    contact: 'jordan@example.com',
+    whatsapp_number: '12245550182',
+    message: [
+      'Free care assessment request',
+      'Relationship to the person needing care: Family member',
+      'ZIP code: 60601',
+      'Support to discuss: Companionship, Meal preparation',
+      'When support may be needed: Within the next month',
+      'Additional non-sensitive details: Please call in the afternoon.',
+    ].join('\n'),
+    request_type: 'assessment',
+    relationship: 'Family member',
+    service_zip_code: '60601',
+    requested_services: ['Companionship', 'Meal preparation'],
+    desired_start: 'Within the next month',
+    additional_details: 'Please call in the afternoon.',
+  })
+  const emailRequest = requests.find(({ target }) => target.hostname === 'api.resend.com')
+  assert.ok(emailRequest)
+  assert.match(JSON.parse(emailRequest.options.body).subject, /free care assessment/i)
+})
+
+test('rejects invalid assessment values without saving a request', async () => {
+  configureEnvironment()
+  globalThis.fetch = async (url) => {
+    const target = new URL(url)
+    if (target.pathname.endsWith('/rpc/consume_api_rate_limit')) {
+      return { ok: true, json: async () => true }
+    }
+    assert.fail(`Invalid assessment data must not be sent to Supabase: ${target.href}`)
+  }
+
+  for (const body of [
+    { ...validAssessment(), zipCode: 'not-a-zip' },
+    { ...validAssessment(), services: ['Home nursing'] },
+    { ...validAssessment(), startTimeframe: 'Tomorrow' },
+  ]) {
+    const response = createResponse()
+    await handler(createRequest('POST', body), response)
+    assert.equal(response.statusCode, 400)
+  }
+})
+
+test('keeps general care requests compatible with the structured request schema', async () => {
+  configureEnvironment()
+  const requests = []
+  globalThis.fetch = async (url, options) => {
+    const target = new URL(url)
+    requests.push({ target, options })
+    if (target.pathname.endsWith('/rpc/consume_api_rate_limit')) {
+      return { ok: true, json: async () => true }
+    }
+    if (target.pathname === '/rest/v1/care_requests') return { ok: true, text: async () => '' }
+    if (target.hostname === 'api.resend.com') return { ok: true }
+    assert.fail(`Unexpected request: ${target.href}`)
+  }
+
+  const response = createResponse()
+  await handler(createRequest('POST', {
+    name: 'Taylor Client',
+    contact: 'taylor@example.com',
+    message: 'Please contact me about care.',
+  }), response)
+
+  assert.equal(response.statusCode, 200)
+  const insert = requests.find(({ target }) => target.pathname === '/rest/v1/care_requests')
+  assert.ok(insert)
+  const savedRequest = JSON.parse(insert.options.body)
+  assert.equal(savedRequest.request_type, 'general')
+  assert.equal(savedRequest.message, 'Please contact me about care.')
+  assert.equal(savedRequest.relationship, null)
+  assert.deepEqual(savedRequest.requested_services, [])
 })
