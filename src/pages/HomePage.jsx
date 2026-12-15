@@ -71,8 +71,8 @@ const heroSlideCandidates = [
     noteDescription: 'Here when it matters.',
   },
   {
-    image: 'https://images.pexels.com/photos/7446778/pexels-photo-7446778.jpeg?auto=compress&cs=tinysrgb&w=1600',
-    alt: 'A care professional speaking with clients around a table',
+    image: 'https://images.pexels.com/photos/7551614/pexels-photo-7551614.jpeg?auto=compress&cs=tinysrgb&w=1600',
+    alt: 'A caregiver helping an older adult with a gentle arm exercise at home',
     position: '52% 43%',
     mobilePosition: '56% 37%',
     eyebrow: 'Licensed and insured home care',
@@ -87,8 +87,8 @@ const heroSlideCandidates = [
     secondaryUrl: '#services',
   },
   {
-    image: 'https://images.pexels.com/photos/8088906/pexels-photo-8088906.jpeg?auto=compress&cs=tinysrgb&w=1600',
-    alt: 'A caregiver sharing a reassuring moment with an older adult',
+    image: 'https://images.pexels.com/photos/7551668/pexels-photo-7551668.jpeg?auto=compress&cs=tinysrgb&w=1600',
+    alt: 'A caregiver sharing a daily health routine with an older adult at home',
     position: '52% 40%',
     mobilePosition: '55% 38%',
     eyebrow: 'Personal support, every day',
@@ -99,8 +99,8 @@ const heroSlideCandidates = [
     noteDescription: 'Support for your daily needs.',
   },
   {
-    image: 'https://images.pexels.com/photos/6129242/pexels-photo-6129242.jpeg?auto=compress&cs=tinysrgb&w=1600',
-    alt: 'A caregiver comforting a client at home',
+    image: 'https://images.pexels.com/photos/7446759/pexels-photo-7446759.jpeg?auto=compress&cs=tinysrgb&w=1600',
+    alt: 'A caregiver checking blood pressure for an older adult at home',
     position: '48% 42%',
     mobilePosition: '38% 36%',
     eyebrow: 'Personal care, your way',
@@ -111,8 +111,8 @@ const heroSlideCandidates = [
     noteDescription: 'Support that feels comfortable.',
   },
   {
-    image: 'https://images.pexels.com/photos/6129242/pexels-photo-6129242.jpeg?auto=compress&cs=tinysrgb&w=1600',
-    alt: 'A caregiver comforting a client at home',
+    image: 'https://images.pexels.com/photos/7446759/pexels-photo-7446759.jpeg?auto=compress&cs=tinysrgb&w=1600',
+    alt: 'A caregiver checking blood pressure for an older adult at home',
     position: '48% 38%',
     mobilePosition: '55% 30%',
     eyebrow: 'Care starts with listening',
@@ -123,8 +123,8 @@ const heroSlideCandidates = [
     noteDescription: 'Care shaped around you.',
   },
   {
-    image: 'https://images.pexels.com/photos/8088906/pexels-photo-8088906.jpeg?auto=compress&cs=tinysrgb&w=1600',
-    alt: 'A caregiver sharing a reassuring moment with an older adult',
+    image: 'https://images.pexels.com/photos/7551668/pexels-photo-7551668.jpeg?auto=compress&cs=tinysrgb&w=1600',
+    alt: 'A caregiver sharing a daily health routine with an older adult at home',
     position: '47% 42%',
     mobilePosition: '58% 34%',
     eyebrow: 'Here through every season',
@@ -135,8 +135,8 @@ const heroSlideCandidates = [
     noteDescription: 'Through every change.',
   },
   {
-    image: 'https://images.pexels.com/photos/7446778/pexels-photo-7446778.jpeg?auto=compress&cs=tinysrgb&w=1600',
-    alt: 'A care professional speaking with clients around a table',
+    image: 'https://images.pexels.com/photos/7551614/pexels-photo-7551614.jpeg?auto=compress&cs=tinysrgb&w=1600',
+    alt: 'A caregiver helping an older adult with a gentle arm exercise at home',
     position: '52% 43%',
     mobilePosition: '56% 37%',
     eyebrow: 'A little room to breathe',
@@ -147,8 +147,8 @@ const heroSlideCandidates = [
     noteDescription: 'We are here to help.',
   },
   {
-    image: 'https://images.pexels.com/photos/8088906/pexels-photo-8088906.jpeg?auto=compress&cs=tinysrgb&w=1600',
-    alt: 'A caregiver sharing a reassuring moment with an older adult',
+    image: 'https://images.pexels.com/photos/7551668/pexels-photo-7551668.jpeg?auto=compress&cs=tinysrgb&w=1600',
+    alt: 'A caregiver sharing a daily health routine with an older adult at home',
     position: '62% 34%',
     mobilePosition: '64% 30%',
     eyebrow: 'A plan made for you',
@@ -159,8 +159,8 @@ const heroSlideCandidates = [
     noteDescription: 'Your voice shapes the plan.',
   },
   {
-    image: 'https://images.pexels.com/photos/6129242/pexels-photo-6129242.jpeg?auto=compress&cs=tinysrgb&w=1600',
-    alt: 'A caregiver comforting a client at home',
+    image: 'https://images.pexels.com/photos/7446759/pexels-photo-7446759.jpeg?auto=compress&cs=tinysrgb&w=1600',
+    alt: 'A caregiver checking blood pressure for an older adult at home',
     position: '62% 39%',
     mobilePosition: '28% 34%',
     eyebrow: 'Comfort in familiar places',
@@ -171,8 +171,8 @@ const heroSlideCandidates = [
     noteDescription: 'Care close to home.',
   },
   {
-    image: 'https://images.pexels.com/photos/8088906/pexels-photo-8088906.jpeg?auto=compress&cs=tinysrgb&w=1600',
-    alt: 'A caregiver sharing a reassuring moment with an older adult',
+    image: 'https://images.pexels.com/photos/7551668/pexels-photo-7551668.jpeg?auto=compress&cs=tinysrgb&w=1600',
+    alt: 'A caregiver sharing a daily health routine with an older adult at home',
     position: '42% 42%',
     mobilePosition: '48% 38%',
     eyebrow: 'Companionship that connects',
@@ -183,8 +183,8 @@ const heroSlideCandidates = [
     noteDescription: 'A friendly face each day.',
   },
   {
-    image: 'https://images.pexels.com/photos/7446778/pexels-photo-7446778.jpeg?auto=compress&cs=tinysrgb&w=1600',
-    alt: 'A care professional speaking with clients around a table',
+    image: 'https://images.pexels.com/photos/7551614/pexels-photo-7551614.jpeg?auto=compress&cs=tinysrgb&w=1600',
+    alt: 'A caregiver helping an older adult with a gentle arm exercise at home',
     position: '43% 40%',
     mobilePosition: '46% 34%',
     eyebrow: 'Practical help, thoughtful care',
@@ -195,8 +195,8 @@ const heroSlideCandidates = [
     noteDescription: 'Everyday help at home.',
   },
   {
-    image: 'https://images.pexels.com/photos/8088906/pexels-photo-8088906.jpeg?auto=compress&cs=tinysrgb&w=1600',
-    alt: 'A caregiver sharing a reassuring moment with an older adult',
+    image: 'https://images.pexels.com/photos/7551668/pexels-photo-7551668.jpeg?auto=compress&cs=tinysrgb&w=1600',
+    alt: 'A caregiver sharing a daily health routine with an older adult at home',
     position: '54% 44%',
     mobilePosition: '49% 38%',
     eyebrow: 'Professional care, human connection',
@@ -207,8 +207,8 @@ const heroSlideCandidates = [
     noteDescription: 'Respectful, compassionate care.',
   },
   {
-    image: 'https://images.pexels.com/photos/8088906/pexels-photo-8088906.jpeg?auto=compress&cs=tinysrgb&w=1600',
-    alt: 'A caregiver sharing a reassuring moment with an older adult',
+    image: 'https://images.pexels.com/photos/7551668/pexels-photo-7551668.jpeg?auto=compress&cs=tinysrgb&w=1600',
+    alt: 'A caregiver sharing a daily health routine with an older adult at home',
     position: '56% 32%',
     mobilePosition: '58% 32%',
     eyebrow: 'A team that follows through',
@@ -219,8 +219,8 @@ const heroSlideCandidates = [
     noteDescription: 'A little more peace of mind.',
   },
   {
-    image: 'https://images.pexels.com/photos/7446778/pexels-photo-7446778.jpeg?auto=compress&cs=tinysrgb&w=1600',
-    alt: 'A care professional speaking with clients around a table',
+    image: 'https://images.pexels.com/photos/7551614/pexels-photo-7551614.jpeg?auto=compress&cs=tinysrgb&w=1600',
+    alt: 'A caregiver helping an older adult with a gentle arm exercise at home',
     position: '58% 34%',
     mobilePosition: '52% 42%',
     eyebrow: 'Start with a conversation',
@@ -231,8 +231,8 @@ const heroSlideCandidates = [
     noteDescription: 'We are ready when you are.',
   },
   {
-    image: 'https://images.pexels.com/photos/6129242/pexels-photo-6129242.jpeg?auto=compress&cs=tinysrgb&w=1600',
-    alt: 'A caregiver comforting a client at home',
+    image: 'https://images.pexels.com/photos/7446759/pexels-photo-7446759.jpeg?auto=compress&cs=tinysrgb&w=1600',
+    alt: 'A caregiver checking blood pressure for an older adult at home',
     position: '50% 40%',
     mobilePosition: '52% 36%',
     eyebrow: 'Professional care, human connection',
@@ -293,8 +293,8 @@ const services = [
 const everydayCareMoments = [
   {
     title: 'Help with everyday routines',
-    image: 'https://images.pexels.com/photos/8088906/pexels-photo-8088906.jpeg?auto=compress&cs=tinysrgb&w=1600',
-    alt: 'A caregiver sharing a reassuring moment with an older adult',
+    image: 'https://images.pexels.com/photos/7551668/pexels-photo-7551668.jpeg?auto=compress&cs=tinysrgb&w=1600',
+    alt: 'A caregiver sharing a daily health routine with an older adult at home',
   },
   {
     title: 'Good company at home',
@@ -302,14 +302,14 @@ const everydayCareMoments = [
     alt: 'A caregiver serving tea to an older woman at home',
   },
   {
-    title: 'Meals and shared moments',
-    image: 'https://images.pexels.com/photos/7446778/pexels-photo-7446778.jpeg?auto=compress&cs=tinysrgb&w=1600',
-    alt: 'A care professional speaking with clients around a table',
+    title: 'Movement at your pace',
+    image: 'https://images.pexels.com/photos/7551614/pexels-photo-7551614.jpeg?auto=compress&cs=tinysrgb&w=1600',
+    alt: 'A caregiver helping an older adult with a gentle arm exercise at home',
   },
   {
-    title: 'Reassuring support at home',
-    image: 'https://images.pexels.com/photos/6129242/pexels-photo-6129242.jpeg?auto=compress&cs=tinysrgb&w=1600',
-    alt: 'A caregiver comforting a client at home',
+    title: 'Health checks at home',
+    image: 'https://images.pexels.com/photos/7446759/pexels-photo-7446759.jpeg?auto=compress&cs=tinysrgb&w=1600',
+    alt: 'A caregiver checking blood pressure for an older adult at home',
   },
 ]
 const careFocusAreas = [

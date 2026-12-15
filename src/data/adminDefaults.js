@@ -2,7 +2,7 @@ import { privacyPolicy, termsOfUse } from './legalContent.js'
 
 export const defaultSiteContent = {
   hero: {
-    image: 'https://images.pexels.com/photos/8088906/pexels-photo-8088906.jpeg?auto=compress&cs=tinysrgb&w=1600',
+    image: 'https://images.pexels.com/photos/7551668/pexels-photo-7551668.jpeg?auto=compress&cs=tinysrgb&w=1600',
     eyebrow: 'Personalized home care in Chicago',
     headline: 'Home care in Chicago, shaped around your life.',
     introduction: 'From daily routines to changing health needs, Cedar Healthcare offers thoughtful, personalized support to help you feel comfortable, connected, and cared for at home.',
