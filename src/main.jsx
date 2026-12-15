@@ -49,6 +49,42 @@ function shouldShowEntrySplash() {
 
 const showEntrySplash = shouldShowEntrySplash()
 
+function PageTransition() {
+  useEffect(() => {
+    function handleNavigation(event) {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+      const link = event.target instanceof Element ? event.target.closest('a[href]') : null
+      if (!(link instanceof HTMLAnchorElement)
+        || link.hasAttribute('download')
+        || (link.target && link.target.toLowerCase() !== '_self')) return
+
+      const destination = new URL(link.href, window.location.href)
+      if (destination.origin !== window.location.origin
+        || (destination.pathname === window.location.pathname && destination.search === window.location.search)) return
+
+      document.documentElement.classList.add('cedar-page-leaving')
+      try {
+        window.sessionStorage.setItem('cedar-page-transition', 'pending')
+      } catch (error) {
+        console.warn('Page transition state could not be saved.', error)
+      }
+    }
+
+    document.addEventListener('click', handleNavigation)
+    return () => document.removeEventListener('click', handleNavigation)
+  }, [])
+
+  return null
+}
+
+function PageReady({ children }) {
+  useEffect(() => {
+    document.documentElement.classList.remove('cedar-page-entering')
+  }, [])
+
+  return children
+}
+
 if (import.meta.env.PROD && 'serviceWorker' in navigator) {
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('/service-worker.js').catch(() => {})
@@ -57,6 +93,17 @@ if (import.meta.env.PROD && 'serviceWorker' in navigator) {
 
 function App() {
   const [showSplash, setShowSplash] = useState(showEntrySplash)
+  const page = isAdminRoute
+    ? <AdminPage />
+    : isBirthdayRoute
+      ? <BirthdayPage />
+      : isVerifyRoute
+        ? <VerifyPage />
+        : isLegalRoute
+          ? <LegalPage />
+          : isContentRoute
+            ? <ContentPage />
+            : <HomePage />
 
   useEffect(() => {
     if (!showEntrySplash) return undefined
@@ -67,20 +114,13 @@ function App() {
   return (
     <>
       {showSplash && <SiteSplash timed />}
-    <ToastProvider>
-      {isAdminRoute
-        ? <Suspense fallback={null}><AdminPage /></Suspense>
-        : isBirthdayRoute
-          ? <Suspense fallback={null}><BirthdayPage /></Suspense>
-        : isVerifyRoute
-          ? <Suspense fallback={null}><VerifyPage /></Suspense>
-        : isLegalRoute
-          ? <Suspense fallback={null}><LegalPage /></Suspense>
-        : isContentRoute
-          ? <Suspense fallback={null}><ContentPage /></Suspense>
-          : <HomePage />}
-      <VisitorAnalytics />
-    </ToastProvider>
+      <PageTransition />
+      <ToastProvider>
+        <Suspense fallback={<SiteSplash />}>
+          <PageReady>{page}</PageReady>
+        </Suspense>
+        <VisitorAnalytics />
+      </ToastProvider>
     </>
   )
 }

@@ -9,10 +9,35 @@
       content="Cedar Healthcare provides personalized home care in Chicago for daily routines, personal care, companionship, and homemaker services. Call 224-204-3281."
     />
     <meta name="robots" content="index,follow,max-image-preview:large" />
-    <meta name="theme-color" content="#fbf7e8" />
+    <meta name="theme-color" content="#eaf2e7" />
     <meta name="format-detection" content="telephone=no" />
     <meta name="geo.region" content="US-IL" />
     <meta name="geo.placename" content="Chicago" />
+    <style>
+      html, body { min-height: 100%; background: #f3f6f0; }
+      #cedar-page-loader { position: fixed; z-index: 10001; inset: 0; display: grid; place-items: center; padding: 24px; background: radial-gradient(circle at 50% 40%, rgba(255,255,255,.72), transparent 38%), linear-gradient(135deg, #e8f0e7, #f7f9f5 56%, #f5efd9); opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .32s ease, visibility 0s linear .32s; }
+      html.cedar-page-entering #cedar-page-loader, html.cedar-page-leaving #cedar-page-loader { opacity: 1; visibility: visible; pointer-events: auto; transition-delay: 0s; }
+      .cedar-page-loader__card { display: grid; justify-items: center; gap: 19px; width: min(340px, 100%); padding: 34px 28px; border: 1px solid rgba(31, 74, 47, .12); border-radius: 22px; background: rgba(255,255,255,.56); box-shadow: 0 20px 60px rgba(30, 65, 42, .1); backdrop-filter: blur(12px); }
+      .cedar-page-loader__logo { width: min(176px, 58vw); height: auto; }
+      .cedar-page-loader__spinner { width: 30px; height: 30px; border: 3px solid rgba(31, 91, 48, .16); border-top-color: #c9a227; border-radius: 50%; animation: cedar-page-loader-spin .85s linear infinite; }
+      .cedar-page-loader__label { margin: 0; color: #355a40; font: 600 13px/1.4 'DM Sans', sans-serif; letter-spacing: .02em; }
+      @keyframes cedar-page-loader-spin { to { transform: rotate(360deg); } }
+      @media (prefers-reduced-motion: reduce) { #cedar-page-loader { transition-duration: .01ms; } .cedar-page-loader__spinner { animation-duration: 1.8s; } }
+    </style>
+    <script>
+      try {
+        if (sessionStorage.getItem('cedar-page-transition') === 'pending') {
+          sessionStorage.removeItem('cedar-page-transition')
+          document.documentElement.classList.add('cedar-page-entering')
+          window.setTimeout(() => document.documentElement.classList.remove('cedar-page-entering'), 15000)
+        }
+      } catch (error) {
+        console.warn('Page transition state could not be restored.', error)
+      }
+      window.addEventListener('pageshow', (event) => {
+        if (event.persisted) document.documentElement.classList.remove('cedar-page-entering', 'cedar-page-leaving')
+      })
+    </script>
     <link rel="canonical" href="https://www.cedarhealthcarehome.com/" />
     <link rel="alternate" hreflang="en-US" href="https://www.cedarhealthcarehome.com/" />
     <link rel="alternate" hreflang="x-default" href="https://www.cedarhealthcarehome.com/" />
@@ -128,6 +153,13 @@
   </head>
   <body>
     <div id="root"></div>
+    <div id="cedar-page-loader" role="status" aria-live="polite" aria-label="Loading Cedar Healthcare">
+      <div class="cedar-page-loader__card">
+        <img class="cedar-page-loader__logo" src="/cedar-logo.jpeg" alt="" width="1066" height="368" />
+        <span class="cedar-page-loader__spinner" aria-hidden="true"></span>
+        <p class="cedar-page-loader__label">Taking you to the next page</p>
+      </div>
+    </div>
     <noscript>
       <main>
         <h1>Personalized home care in Chicago, IL</h1>
