@@ -154,8 +154,8 @@ export function Brand({ light = false }) {
 
 export function PublicMobileNav() {
   const links = [
-    ['Home', '/', 'cedar'],
-    ['About', '/about', 'leaf'],
+    ['Home', '/', 'home'],
+    ['About', '/about', 'cedar'],
     ['Services', '/services', 'health'],
     ['Careers', '/careers', 'people'],
     ['Contact', '/contact', 'mail'],
