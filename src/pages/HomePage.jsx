@@ -86,10 +86,10 @@ const heroSlideCandidates = [
     secondaryUrl: '#services',
   },
   {
-    image: '/care-gallery/daily-routine.jpg',
-    alt: 'An older adult organizing medication as part of a daily routine at home',
-    position: '52% 40%',
-    mobilePosition: '55% 38%',
+    image: '/care-gallery/personal-grooming.jpg',
+    alt: 'A caregiver helping an older man with personal grooming at home',
+    position: '70% 35%',
+    mobilePosition: '70% 28%',
     eyebrow: 'Personal support, every day',
     title: <>Care that meets<br />you <em>where you are.</em></>,
     description: 'From daily routines to changing health needs, our team is here with care that feels personal.',
@@ -170,10 +170,10 @@ const heroSlideCandidates = [
     noteDescription: 'Care close to home.',
   },
   {
-    image: '/care-gallery/caring-touch.jpg',
-    alt: 'A caregiver holding an older adult’s hand',
-    position: '42% 42%',
-    mobilePosition: '48% 38%',
+    image: '/care-gallery/mobility-team.jpg',
+    alt: 'A caregiver supporting an older man during mobility exercises at home',
+    position: '58% 30%',
+    mobilePosition: '55% 18%',
     eyebrow: 'Companionship that connects',
     title: <>Good company.<br /><em>Brighter days.</em></>,
     description: 'Meaningful conversation and a reassuring presence can make ordinary moments feel special.',
@@ -508,7 +508,6 @@ function HomePage() {
     const firstGroup = track?.firstElementChild
     if (!gallery || !track || !firstGroup) return undefined
 
-    const mobileQuery = window.matchMedia('(max-width: 760px)')
     const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)')
     let animationFrame = 0
     let lastFrameTime = 0
@@ -543,9 +542,9 @@ function HomePage() {
     }
 
     function updateAnimation() {
-      if (!mobileQuery.matches || reducedMotionQuery.matches || document.hidden) {
+      if (reducedMotionQuery.matches || document.hidden) {
         stopAnimation()
-        if (!mobileQuery.matches || reducedMotionQuery.matches) gallery.scrollLeft = 0
+        if (reducedMotionQuery.matches) gallery.scrollLeft = 0
         return
       }
       const groupWidth = firstGroup.getBoundingClientRect().width
@@ -601,7 +600,6 @@ function HomePage() {
     gallery.addEventListener('touchcancel', handlePointerEnd, { passive: true })
     window.addEventListener('pointerup', handlePointerEnd, { passive: true })
     window.addEventListener('pointercancel', handlePointerEnd, { passive: true })
-    mobileQuery.addEventListener('change', updateAnimation)
     reducedMotionQuery.addEventListener('change', updateAnimation)
     document.addEventListener('visibilitychange', updateAnimation)
     updateAnimation()
@@ -620,7 +618,6 @@ function HomePage() {
       gallery.removeEventListener('touchcancel', handlePointerEnd)
       window.removeEventListener('pointerup', handlePointerEnd)
       window.removeEventListener('pointercancel', handlePointerEnd)
-      mobileQuery.removeEventListener('change', updateAnimation)
       reducedMotionQuery.removeEventListener('change', updateAnimation)
       document.removeEventListener('visibilitychange', updateAnimation)
     }
@@ -961,7 +958,7 @@ function HomePage() {
                   const isDuplicate = copy !== 'main'
                   return (
                     <div
-                      className={`care-gallery__grid${isDuplicate ? ' care-gallery__grid--duplicate' : ''}`}
+                      className={`care-gallery__group${isDuplicate ? ' care-gallery__group--duplicate' : ''}`}
                       aria-hidden={isDuplicate ? 'true' : undefined}
                       key={copy}
                     >

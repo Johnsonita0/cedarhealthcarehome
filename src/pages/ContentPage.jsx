@@ -5,12 +5,36 @@ const phoneNumber = '224-204-3281'
 const phoneLink = 'tel:+12242043281'
 const emailAddress = 'support@cedarhealthcarehome.com'
 const pageHeroImages = {
-  '/about': '/care-gallery/care-team-home.jpg',
-  '/assessment': '/care-gallery/supportive-movement.jpg',
-  '/careers': '/care-gallery/care-team-diversity.jpg',
-  '/contact': '/care-gallery/visit-conversation.jpg',
-  '/referrals': '/care-gallery/active-listening.jpg',
-  '/services': '/care-gallery/home-health-check.jpg',
+  '/about': {
+    image: '/care-gallery/care-team-home.jpg',
+    position: 'center 50%',
+    mobilePosition: 'center 40%',
+  },
+  '/assessment': {
+    image: '/care-gallery/supportive-movement.jpg',
+    position: 'center 26%',
+    mobilePosition: 'center 0%',
+  },
+  '/careers': {
+    image: '/care-gallery/care-team-diverse.jpg',
+    position: 'center 10%',
+    mobilePosition: '30% center',
+  },
+  '/contact': {
+    image: '/care-gallery/visit-conversation.jpg',
+    position: 'center 24%',
+    mobilePosition: 'center 0%',
+  },
+  '/referrals': {
+    image: '/care-gallery/active-listening.jpg',
+    position: 'center 30%',
+    mobilePosition: 'center 0%',
+  },
+  '/services': {
+    image: '/care-gallery/home-health-check.jpg',
+    position: 'center 25%',
+    mobilePosition: 'center 0%',
+  },
 }
 
 const services = [
@@ -381,6 +405,7 @@ function ContentPage() {
         : path === '/referrals'
           ? ['Referrals', 'Connect someone with care.', 'Refer a family member, friend, or community member who may benefit from compassionate support at home.']
           : ['Contact Cedar', 'Start a conversation.', 'Talk with our team about care, service availability, or questions for your family.']
+  const pageHero = pageHeroImages[path] || pageHeroImages['/services']
 
   useEffect(() => {
     document.title = `${title} | Cedar Healthcare`
@@ -392,7 +417,11 @@ function ContentPage() {
       <main className="content-page">
         <section
           className="content-page__hero"
-          style={{ '--content-page-hero-image': `url("${pageHeroImages[path] || pageHeroImages['/services']}")` }}
+          style={{
+            '--content-page-hero-image': `url("${pageHero.image}")`,
+            '--content-page-hero-position': pageHero.position,
+            '--content-page-hero-position-mobile': pageHero.mobilePosition,
+          }}
         >
           <div className="container">
             <p className="eyebrow"><span className="eyebrow__line" /> Cedar Healthcare, LLC</p>
@@ -400,7 +429,6 @@ function ContentPage() {
             <p>{rest[1]}</p>
           </div>
         </section>
-
         {path === '/services' && (
           <section className="content-page__section">
             <div className="container content-page__cards">
