@@ -207,7 +207,7 @@ export default async function handler(req, res) {
     res.setHeader('Cache-Control', 'no-store')
 
     if (!process.env.RESEND_API_KEY) {
-      return sendJson(res, 503, { error: 'Add RESEND_API_KEY to the server environment to connect the mailboxes.' })
+      return sendJson(res, 503, { error: 'mailbox not available.. kindly check back soon.' })
     }
 
     if (req.method === 'GET') {

@@ -58,11 +58,10 @@ async function fetchPublishedTestimonials() {
 
 const heroSlideCandidates = [
   {
-    image: '/cedar-logo.jpeg',
-    alt: 'Cedar Healthcare logo',
+    image: '/care-gallery/visit-conversation.jpg',
+    alt: 'A caregiver listens to an older woman during a home visit',
     position: 'center',
     mobilePosition: 'center',
-    brandSlide: true,
     eyebrow: 'Personalized home care in Chicago',
     title: <>Home care in Chicago,<br />shaped around <em>your life.</em></>,
     description: 'From daily routines to changing health needs, Cedar Healthcare offers thoughtful, personalized support to help you feel comfortable, connected, and cared for at home.',
@@ -71,7 +70,7 @@ const heroSlideCandidates = [
     noteDescription: 'Here when it matters.',
   },
   {
-    image: 'https://images.pexels.com/photos/7551614/pexels-photo-7551614.jpeg?auto=compress&cs=tinysrgb&w=1600',
+    image: '/care-gallery/gentle-exercise.jpg',
     alt: 'A caregiver helping an older adult with a gentle arm exercise at home',
     position: '52% 43%',
     mobilePosition: '56% 37%',
@@ -87,8 +86,8 @@ const heroSlideCandidates = [
     secondaryUrl: '#services',
   },
   {
-    image: 'https://images.pexels.com/photos/7551668/pexels-photo-7551668.jpeg?auto=compress&cs=tinysrgb&w=1600',
-    alt: 'A caregiver sharing a daily health routine with an older adult at home',
+    image: '/care-gallery/daily-routine.jpg',
+    alt: 'An older adult organizing medication as part of a daily routine at home',
     position: '52% 40%',
     mobilePosition: '55% 38%',
     eyebrow: 'Personal support, every day',
@@ -99,8 +98,8 @@ const heroSlideCandidates = [
     noteDescription: 'Support for your daily needs.',
   },
   {
-    image: 'https://images.pexels.com/photos/7446759/pexels-photo-7446759.jpeg?auto=compress&cs=tinysrgb&w=1600',
-    alt: 'A caregiver checking blood pressure for an older adult at home',
+    image: '/care-gallery/home-health-check.jpg',
+    alt: 'A caregiver checking an older man’s blood pressure at home',
     position: '48% 42%',
     mobilePosition: '38% 36%',
     eyebrow: 'Personal care, your way',
@@ -111,8 +110,8 @@ const heroSlideCandidates = [
     noteDescription: 'Support that feels comfortable.',
   },
   {
-    image: 'https://images.pexels.com/photos/7446759/pexels-photo-7446759.jpeg?auto=compress&cs=tinysrgb&w=1600',
-    alt: 'A caregiver checking blood pressure for an older adult at home',
+    image: '/care-gallery/active-listening.jpg',
+    alt: 'A caregiver listening to an older woman during a home visit',
     position: '48% 38%',
     mobilePosition: '55% 30%',
     eyebrow: 'Care starts with listening',
@@ -123,8 +122,8 @@ const heroSlideCandidates = [
     noteDescription: 'Care shaped around you.',
   },
   {
-    image: 'https://images.pexels.com/photos/7551668/pexels-photo-7551668.jpeg?auto=compress&cs=tinysrgb&w=1600',
-    alt: 'A caregiver sharing a daily health routine with an older adult at home',
+    image: '/care-gallery/medication-support.jpg',
+    alt: 'A caregiver helping an older woman with medication beside her bed',
     position: '47% 42%',
     mobilePosition: '58% 34%',
     eyebrow: 'Here through every season',
@@ -135,8 +134,8 @@ const heroSlideCandidates = [
     noteDescription: 'Through every change.',
   },
   {
-    image: 'https://images.pexels.com/photos/7551614/pexels-photo-7551614.jpeg?auto=compress&cs=tinysrgb&w=1600',
-    alt: 'A caregiver helping an older adult with a gentle arm exercise at home',
+    image: '/care-gallery/family-care.jpg',
+    alt: 'Family members helping a woman in a wheelchair with a health check',
     position: '52% 43%',
     mobilePosition: '56% 37%',
     eyebrow: 'A little room to breathe',
@@ -147,8 +146,8 @@ const heroSlideCandidates = [
     noteDescription: 'We are here to help.',
   },
   {
-    image: 'https://images.pexels.com/photos/7551668/pexels-photo-7551668.jpeg?auto=compress&cs=tinysrgb&w=1600',
-    alt: 'A caregiver sharing a daily health routine with an older adult at home',
+    image: '/care-gallery/mobility-support.jpg',
+    alt: 'A caregiver supporting an older woman as she walks with a frame',
     position: '62% 34%',
     mobilePosition: '64% 30%',
     eyebrow: 'A plan made for you',
@@ -159,8 +158,8 @@ const heroSlideCandidates = [
     noteDescription: 'Your voice shapes the plan.',
   },
   {
-    image: 'https://images.pexels.com/photos/7446759/pexels-photo-7446759.jpeg?auto=compress&cs=tinysrgb&w=1600',
-    alt: 'A caregiver checking blood pressure for an older adult at home',
+    image: '/care-gallery/tea-time.jpg',
+    alt: 'A caregiver serving tea to an older woman at home',
     position: '62% 39%',
     mobilePosition: '28% 34%',
     eyebrow: 'Comfort in familiar places',
@@ -171,8 +170,8 @@ const heroSlideCandidates = [
     noteDescription: 'Care close to home.',
   },
   {
-    image: 'https://images.pexels.com/photos/7551668/pexels-photo-7551668.jpeg?auto=compress&cs=tinysrgb&w=1600',
-    alt: 'A caregiver sharing a daily health routine with an older adult at home',
+    image: '/care-gallery/caring-touch.jpg',
+    alt: 'A caregiver holding an older adult’s hand',
     position: '42% 42%',
     mobilePosition: '48% 38%',
     eyebrow: 'Companionship that connects',
@@ -183,8 +182,8 @@ const heroSlideCandidates = [
     noteDescription: 'A friendly face each day.',
   },
   {
-    image: 'https://images.pexels.com/photos/7551614/pexels-photo-7551614.jpeg?auto=compress&cs=tinysrgb&w=1600',
-    alt: 'A caregiver helping an older adult with a gentle arm exercise at home',
+    image: '/care-gallery/bedside-care.jpg',
+    alt: 'A caregiver adjusting an older adult’s bedding at home',
     position: '43% 40%',
     mobilePosition: '46% 34%',
     eyebrow: 'Practical help, thoughtful care',
@@ -195,8 +194,8 @@ const heroSlideCandidates = [
     noteDescription: 'Everyday help at home.',
   },
   {
-    image: 'https://images.pexels.com/photos/7551668/pexels-photo-7551668.jpeg?auto=compress&cs=tinysrgb&w=1600',
-    alt: 'A caregiver sharing a daily health routine with an older adult at home',
+    image: '/care-gallery/companionship.jpg',
+    alt: 'A caregiver sharing a caring moment with an older adult at home',
     position: '54% 44%',
     mobilePosition: '49% 38%',
     eyebrow: 'Professional care, human connection',
@@ -207,8 +206,8 @@ const heroSlideCandidates = [
     noteDescription: 'Respectful, compassionate care.',
   },
   {
-    image: 'https://images.pexels.com/photos/7551668/pexels-photo-7551668.jpeg?auto=compress&cs=tinysrgb&w=1600',
-    alt: 'A caregiver sharing a daily health routine with an older adult at home',
+    image: '/care-gallery/care-team-diversity.jpg',
+    alt: 'Two care professionals in hijabs standing together',
     position: '56% 32%',
     mobilePosition: '58% 32%',
     eyebrow: 'A team that follows through',
@@ -219,8 +218,8 @@ const heroSlideCandidates = [
     noteDescription: 'A little more peace of mind.',
   },
   {
-    image: 'https://images.pexels.com/photos/7551614/pexels-photo-7551614.jpeg?auto=compress&cs=tinysrgb&w=1600',
-    alt: 'A caregiver helping an older adult with a gentle arm exercise at home',
+    image: '/care-gallery/reassuring-care.jpg',
+    alt: 'A caregiver offering reassurance to an older adult resting in bed',
     position: '58% 34%',
     mobilePosition: '52% 42%',
     eyebrow: 'Start with a conversation',
@@ -231,8 +230,8 @@ const heroSlideCandidates = [
     noteDescription: 'We are ready when you are.',
   },
   {
-    image: 'https://images.pexels.com/photos/7446759/pexels-photo-7446759.jpeg?auto=compress&cs=tinysrgb&w=1600',
-    alt: 'A caregiver checking blood pressure for an older adult at home',
+    image: '/care-gallery/care-team-home.jpg',
+    alt: 'Care professionals standing with older adults in a home setting',
     position: '50% 40%',
     mobilePosition: '52% 36%',
     eyebrow: 'Professional care, human connection',
@@ -243,8 +242,8 @@ const heroSlideCandidates = [
     noteDescription: 'Respectful, compassionate care.',
   },
   {
-    image: 'https://images.pexels.com/photos/18459193/pexels-photo-18459193.jpeg?auto=compress&cs=tinysrgb&w=1400',
-    alt: 'A caregiver serving tea to an older woman at home',
+    image: '/care-gallery/help-with-a-drink.jpg',
+    alt: 'A caregiver helping an older woman take a drink',
     position: '52% 38%',
     mobilePosition: '52% 35%',
     eyebrow: 'Join our care team',
@@ -292,24 +291,104 @@ const services = [
 ]
 const everydayCareMoments = [
   {
-    title: 'Help with everyday routines',
-    image: 'https://images.pexels.com/photos/7551668/pexels-photo-7551668.jpeg?auto=compress&cs=tinysrgb&w=1600',
-    alt: 'A caregiver sharing a daily health routine with an older adult at home',
+    title: 'A conversation that starts with listening',
+    image: '/care-gallery/visit-conversation.jpg',
+    alt: 'A caregiver listens to an older woman during a home visit',
   },
   {
-    title: 'Good company at home',
-    image: 'https://images.pexels.com/photos/18459193/pexels-photo-18459193.jpeg?auto=compress&cs=tinysrgb&w=1400',
-    alt: 'A caregiver serving tea to an older woman at home',
+    title: 'A drink and a little company',
+    image: '/care-gallery/help-with-a-drink.jpg',
+    alt: 'A caregiver helps an older woman take a drink',
   },
   {
-    title: 'Movement at your pace',
-    image: 'https://images.pexels.com/photos/7551614/pexels-photo-7551614.jpeg?auto=compress&cs=tinysrgb&w=1600',
-    alt: 'A caregiver helping an older adult with a gentle arm exercise at home',
+    title: 'Gentle movement at your pace',
+    image: '/care-gallery/gentle-exercise.jpg',
+    alt: 'A caregiver helps an older adult practice a gentle arm exercise',
   },
   {
-    title: 'Health checks at home',
-    image: 'https://images.pexels.com/photos/7446759/pexels-photo-7446759.jpeg?auto=compress&cs=tinysrgb&w=1600',
-    alt: 'A caregiver checking blood pressure for an older adult at home',
+    title: 'Health check-ins at home',
+    image: '/care-gallery/home-health-check.jpg',
+    alt: 'A caregiver checks an older man’s blood pressure at home',
+  },
+  {
+    title: 'Companionship built on trust',
+    image: '/care-gallery/companionship.jpg',
+    alt: 'A caregiver shares a caring moment with an older adult at home',
+  },
+  {
+    title: 'Support for safer movement',
+    image: '/care-gallery/mobility-support.jpg',
+    alt: 'A caregiver supports an older woman as she walks with a frame',
+  },
+  {
+    title: 'Medication support by the bedside',
+    image: '/care-gallery/medication-support.jpg',
+    alt: 'A caregiver helps an older woman with medication beside her bed',
+  },
+  {
+    title: 'Tea and a friendly visit',
+    image: '/care-gallery/tea-time.jpg',
+    alt: 'A caregiver serves tea to an older woman at home',
+  },
+  {
+    title: 'Personal grooming with dignity',
+    image: '/care-gallery/personal-grooming.jpg',
+    alt: 'A caregiver helps an older man with his hair at home',
+  },
+  {
+    title: 'Making the room comfortable',
+    image: '/care-gallery/bedside-care.jpg',
+    alt: 'A caregiver adjusts bedding for an older adult',
+  },
+  {
+    title: 'A reassuring presence at home',
+    image: '/care-gallery/comfort-at-home.jpg',
+    alt: 'A caregiver checks in on an older woman resting in bed',
+  },
+  {
+    title: 'Care that begins with listening',
+    image: '/care-gallery/active-listening.jpg',
+    alt: 'A caregiver talks with an older woman during a home visit',
+  },
+  {
+    title: 'Encouragement through movement',
+    image: '/care-gallery/supportive-movement.jpg',
+    alt: 'A caregiver guides an older adult through a gentle exercise',
+  },
+  {
+    title: 'Family support for health needs',
+    image: '/care-gallery/family-care.jpg',
+    alt: 'Family members help a woman in a wheelchair with a health check',
+  },
+  {
+    title: 'Care is a team effort',
+    image: '/care-gallery/care-team-home.jpg',
+    alt: 'Care professionals stand with older adults in a home setting',
+  },
+  {
+    title: 'Mobility support, step by step',
+    image: '/care-gallery/mobility-team.jpg',
+    alt: 'Care staff help older adults move safely along a hallway',
+  },
+  {
+    title: 'Keeping daily routines organized',
+    image: '/care-gallery/daily-routine.jpg',
+    alt: 'An older adult organizes medication at home',
+  },
+  {
+    title: 'A caring touch and a steady hand',
+    image: '/care-gallery/caring-touch.jpg',
+    alt: 'A caregiver holds an older adult’s hand',
+  },
+  {
+    title: 'A team that reflects our community',
+    image: '/care-gallery/care-team-diversity.jpg',
+    alt: 'Two care professionals in hijabs standing together',
+  },
+  {
+    title: 'Gentle support when it matters',
+    image: '/care-gallery/reassuring-care.jpg',
+    alt: 'A caregiver offers reassurance to an older adult resting in bed',
   },
 ]
 const careFocusAreas = [

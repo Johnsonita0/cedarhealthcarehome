@@ -192,7 +192,7 @@ body { color: var(--ink); background: #f7f9f5; }
 .value-card p { color: #66746b; font-size: 11px; line-height: 1.75; }
 .about__signoff { color: #d8e6db; }
 
-.content-page__hero { padding: 88px 0; background: linear-gradient(135deg, #07520b 0%, #123f25 100%); color: #fff; }
+.content-page__hero { padding: 88px 0; background-image: linear-gradient(90deg, rgba(2, 53, 12, .86) 0%, rgba(2, 53, 12, .68) 52%, rgba(2, 53, 12, .42) 100%), var(--content-page-hero-image), linear-gradient(135deg, #07520b 0%, #123f25 100%); background-position: center; background-size: cover; color: #fff; }
 .content-page__hero h1 { max-width: 800px; margin: 0; color: #fff; font: 600 clamp(42px, 6vw, 68px)/1.05 'DM Sans', sans-serif; letter-spacing: -.05em; }
 .content-page__hero > .container > p:last-child { max-width: 650px; margin: 22px 0 0; color: rgba(255,255,255,.78); font-size: 16px; line-height: 1.75; }
 .content-page__hero .eyebrow { color: #dce9df; }

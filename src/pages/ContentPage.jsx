@@ -4,6 +4,14 @@ import { Brand, FormStatus, FreeAssessmentLink, Icon, PublicMobileNav, Searchabl
 const phoneNumber = '224-204-3281'
 const phoneLink = 'tel:+12242043281'
 const emailAddress = 'support@cedarhealthcarehome.com'
+const pageHeroImages = {
+  '/about': '/care-gallery/care-team-home.jpg',
+  '/assessment': '/care-gallery/supportive-movement.jpg',
+  '/careers': '/care-gallery/care-team-diversity.jpg',
+  '/contact': '/care-gallery/visit-conversation.jpg',
+  '/referrals': '/care-gallery/active-listening.jpg',
+  '/services': '/care-gallery/home-health-check.jpg',
+}
 
 const services = [
   ['Personal care', 'Respectful help with bathing, dressing, grooming, safe mobility, and daily routines.'],
@@ -382,7 +390,10 @@ function ContentPage() {
     <>
       <PageHeader />
       <main className="content-page">
-        <section className="content-page__hero">
+        <section
+          className="content-page__hero"
+          style={{ '--content-page-hero-image': `url("${pageHeroImages[path] || pageHeroImages['/services']}")` }}
+        >
           <div className="container">
             <p className="eyebrow"><span className="eyebrow__line" /> Cedar Healthcare, LLC</p>
             <h1>{rest[0] || title}</h1>
