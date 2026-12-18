@@ -8,7 +8,7 @@ export const defaultSiteContent = {
     introduction: 'From daily routines to changing health needs, Cedar Healthcare offers thoughtful, personalized support to help you feel comfortable, connected, and cared for at home.',
     primaryLabel: 'Talk with our care team',
     primaryUrl: '#contact',
-    secondaryLabel: 'Open App',
+    secondaryLabel: 'Explore our services',
     secondaryUrl: import.meta.env.VITE_CLIENT_APP_URL || '',
   },
   faqs: [

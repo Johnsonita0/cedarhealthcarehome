@@ -1127,8 +1127,8 @@ function ContentEditor({ content, publishedContent, draftContent, busy, updatedA
             <label>Introduction<textarea value={content.hero.introduction} onChange={(event) => onHeroUpdate('introduction', event.target.value)} rows="3" maxLength="500" /></label>
             <label>Main button label<input value={content.hero.primaryLabel} onChange={(event) => onHeroUpdate('primaryLabel', event.target.value)} maxLength="60" /></label>
             <label>Main button URL<input value={content.hero.primaryUrl || ''} onChange={(event) => onHeroUpdate('primaryUrl', event.target.value)} placeholder="#contact or https://example.com" /></label>
-            <label>Client app button label<input value={content.hero.secondaryLabel} onChange={(event) => onHeroUpdate('secondaryLabel', event.target.value)} maxLength="60" /></label>
-            <label>Client app button URL<input value={content.hero.secondaryUrl || ''} onChange={(event) => onHeroUpdate('secondaryUrl', event.target.value)} placeholder="https://your-client-app.com" /></label>
+            <label>Secondary button label<input value={content.hero.secondaryLabel} onChange={(event) => onHeroUpdate('secondaryLabel', event.target.value)} maxLength="60" /></label>
+            <label>Secondary button URL<input value={content.hero.secondaryUrl || ''} onChange={(event) => onHeroUpdate('secondaryUrl', event.target.value)} placeholder="#services or https://example.com" /></label>
           </div>
           <div className="admin-panel admin-preview">
             <p className="admin-kicker">Live preview</p>

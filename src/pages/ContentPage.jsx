@@ -31,13 +31,17 @@ const pageHeroImages = {
     mobilePosition: 'center 0%',
   },
   '/services': {
-    image: '/care-gallery/home-health-check.jpg',
+    image: '/care-gallery/personal-grooming.jpg',
     position: 'center 25%',
     mobilePosition: 'center 0%',
   },
 }
 
 const services = [
+  ['Alzheimer’s & Dementia care', 'Patient, compassionate support for daily routines, familiar activities, safety, and changing cognitive needs.'],
+  ['Personal Care / ADLs', 'Respectful assistance with bathing, dressing, grooming, toileting, mobility, and other activities of daily living.'],
+  ['Errands and Transportation', 'Dependable help with appointments, grocery trips, pharmacy stops, and other everyday transportation needs.'],
+  ['Medication reminders', 'Friendly reminders to help clients follow their established medication schedules and self-administer as directed.'],
   ['Personal care', 'Respectful help with bathing, dressing, grooming, safe mobility, and daily routines.'],
   ['Specialized care', 'Personalized non-medical support shaped around individual routines, preferences, and changing needs.'],
   ['Companionship', 'Friendly conversation, shared activities, and reassuring company at home.'],
@@ -446,8 +450,8 @@ function ContentPage() {
         {path === '/about' && (
           <section className="content-page__section">
             <div className="container content-page__two-column">
-              <article><p className="eyebrow"><span className="eyebrow__line" /> Our mission</p><h2>Care with purpose.</h2><p>To provide compassionate, dependable, personalized home-care support that respects each person’s dignity, independence, and everyday goals.</p></article>
-              <article><p className="eyebrow"><span className="eyebrow__line" /> Our vision</p><h2>A brighter kind of care.</h2><p>A community where individuals and families can find trusted support at home, delivered with compassion, integrity, and respect.</p></article>
+              <article><p className="eyebrow"><span className="eyebrow__line" /> Our mission</p><h2>Care with purpose.</h2><p>To provide strong, dependable, and compassionate care that supports individuals in living safely and independently at home.</p></article>
+              <article><p className="eyebrow"><span className="eyebrow__line" /> Our vision</p><h2>A brighter kind of care.</h2><p>To be a trusted pillar of care in our communities, growing strong roots in service, compassion and excellence.</p></article>
             </div>
             <div className="container">
               <div className="content-page__two-column content-page__founder">

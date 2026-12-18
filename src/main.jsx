@@ -47,7 +47,7 @@ function shouldShowEntrySplash() {
   }
 }
 
-const showEntrySplash = shouldShowEntrySplash()
+const showEntrySplash = false
 
 function PageTransition() {
   useEffect(() => {

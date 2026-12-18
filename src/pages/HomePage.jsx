@@ -1,7 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import AOS from 'aos'
-import 'aos/dist/aos.css'
-import { Brand, FormStatus, FreeAssessmentLink, Icon, PortalLink, PublicMobileNav, SearchableSelect } from '../components/UI.jsx'
+import { Brand, FormStatus, FreeAssessmentLink, Icon, PublicMobileNav, SearchableSelect } from '../components/UI.jsx'
 import { defaultSiteContent } from '../data/adminDefaults.js'
 import { useToast } from '../components/ToastProvider.jsx'
 import { supabase } from '../supabaseClient.js'
@@ -98,18 +96,6 @@ const heroSlideCandidates = [
     noteDescription: 'Support for your daily needs.',
   },
   {
-    image: '/care-gallery/home-health-check.jpg',
-    alt: 'A caregiver checking an older man’s blood pressure at home',
-    position: '48% 42%',
-    mobilePosition: '38% 36%',
-    eyebrow: 'Personal care, your way',
-    title: <>Support that<br />respects <em>your pace.</em></>,
-    description: 'From morning routines to winding down, care should fit the way you want to live.',
-    imageCaption: 'Care that fits your day',
-    noteTitle: 'Your routine, your way.',
-    noteDescription: 'Support that feels comfortable.',
-  },
-  {
     image: '/care-gallery/active-listening.jpg',
     alt: 'A caregiver listening to an older woman during a home visit',
     position: '48% 38%',
@@ -120,18 +106,6 @@ const heroSlideCandidates = [
     imageCaption: 'A conversation that matters',
     noteTitle: 'We listen first.',
     noteDescription: 'Care shaped around you.',
-  },
-  {
-    image: '/care-gallery/medication-support.jpg',
-    alt: 'A caregiver helping an older woman with medication beside her bed',
-    position: '47% 42%',
-    mobilePosition: '58% 34%',
-    eyebrow: 'Here through every season',
-    title: <>Steady support<br />for <em>changing needs.</em></>,
-    description: 'When health needs change, a familiar and dependable care team can make each day feel more manageable.',
-    imageCaption: 'Steady support, day by day',
-    noteTitle: 'A team by your side.',
-    noteDescription: 'Through every change.',
   },
   {
     image: '/care-gallery/family-care.jpg',
@@ -206,18 +180,6 @@ const heroSlideCandidates = [
     noteDescription: 'Respectful, compassionate care.',
   },
   {
-    image: '/care-gallery/care-team-diversity.jpg',
-    alt: 'Two care professionals in hijabs standing together',
-    position: '56% 32%',
-    mobilePosition: '58% 32%',
-    eyebrow: 'A team that follows through',
-    title: <>Thoughtful care.<br /><em>Peace of mind.</em></>,
-    description: 'We listen, communicate, and show up with steady support for the people who matter most.',
-    imageCaption: 'A team you can trust',
-    noteTitle: 'Here when it matters.',
-    noteDescription: 'A little more peace of mind.',
-  },
-  {
     image: '/care-gallery/reassuring-care.jpg',
     alt: 'A caregiver offering reassurance to an older adult resting in bed',
     position: '58% 34%',
@@ -241,28 +203,32 @@ const heroSlideCandidates = [
     noteTitle: 'Care you can count on.',
     noteDescription: 'Respectful, compassionate care.',
   },
-  {
-    image: '/care-gallery/help-with-a-drink.jpg',
-    alt: 'A caregiver helping an older woman take a drink',
-    position: '52% 38%',
-    mobilePosition: '52% 35%',
-    eyebrow: 'Join our care team',
-    title: <>Make a difference.<br /><em>Care with Cedar.</em></>,
-    description: 'Build meaningful connections while helping clients feel supported, respected, and comfortable at home.',
-    imageCaption: 'Caregivers welcome at Cedar',
-    noteTitle: 'Care is personal.',
-    noteDescription: 'Bring your compassion.',
-    primaryLabel: 'Explore caregiver opportunities',
-    primaryUrl: '#caregivers',
-    secondaryLabel: 'Talk with Cedar',
-    secondaryUrl: '#contact',
-  },
 ]
 const heroSlides = heroSlideCandidates.reduce((uniqueSlides, slide) => {
   if (slide.brandSlide || !uniqueSlides.some((item) => item.image === slide.image)) uniqueSlides.push(slide)
   return uniqueSlides
 }, [])
 const services = [
+  {
+    title: 'Alzheimer’s & Dementia care',
+    description: 'Patient, compassionate support for daily routines, familiar activities, safety, and changing cognitive needs.',
+    icon: 'health',
+  },
+  {
+    title: 'Personal Care / ADLs',
+    description: 'Respectful assistance with bathing, dressing, grooming, toileting, mobility, and other activities of daily living.',
+    icon: 'care',
+  },
+  {
+    title: 'Errands and Transportation',
+    description: 'Dependable help with appointments, grocery trips, pharmacy stops, and other everyday transportation needs.',
+    icon: 'car',
+  },
+  {
+    title: 'Medication reminders',
+    description: 'Friendly reminders to help clients follow their established medication schedules and self-administer as directed.',
+    icon: 'heart',
+  },
   {
     title: 'Personal care',
     description: 'Respectful help with bathing, dressing, grooming, safe mobility, and the daily routines that matter to you. We’ll discuss the support and timing that fits your preferences.',
@@ -296,19 +262,9 @@ const everydayCareMoments = [
     alt: 'A caregiver listens to an older woman during a home visit',
   },
   {
-    title: 'A drink and a little company',
-    image: '/care-gallery/help-with-a-drink.jpg',
-    alt: 'A caregiver helps an older woman take a drink',
-  },
-  {
     title: 'Gentle movement at your pace',
     image: '/care-gallery/gentle-exercise.jpg',
     alt: 'A caregiver helps an older adult practice a gentle arm exercise',
-  },
-  {
-    title: 'Health check-ins at home',
-    image: '/care-gallery/home-health-check.jpg',
-    alt: 'A caregiver checks an older man’s blood pressure at home',
   },
   {
     title: 'Companionship built on trust',
@@ -319,11 +275,6 @@ const everydayCareMoments = [
     title: 'Support for safer movement',
     image: '/care-gallery/mobility-support.jpg',
     alt: 'A caregiver supports an older woman as she walks with a frame',
-  },
-  {
-    title: 'Medication support by the bedside',
-    image: '/care-gallery/medication-support.jpg',
-    alt: 'A caregiver helps an older woman with medication beside her bed',
   },
   {
     title: 'Tea and a friendly visit',
@@ -381,11 +332,6 @@ const everydayCareMoments = [
     alt: 'A caregiver holds an older adult’s hand',
   },
   {
-    title: 'A team that reflects our community',
-    image: '/care-gallery/care-team-diversity.jpg',
-    alt: 'Two care professionals in hijabs standing together',
-  },
-  {
     title: 'Gentle support when it matters',
     image: '/care-gallery/reassuring-care.jpg',
     alt: 'A caregiver offers reassurance to an older adult resting in bed',
@@ -435,35 +381,6 @@ function HomePage() {
   const [caregiverSubmitting, setCaregiverSubmitting] = useState(false)
   const [caregiverStatus, setCaregiverStatus] = useState(null)
   const [caregiverReceipt, setCaregiverReceipt] = useState(null)
-
-  useEffect(() => {
-    const root = document.documentElement
-    let initialized = false
-    if (
-      typeof window.matchMedia !== 'function'
-      || typeof window.IntersectionObserver !== 'function'
-      || window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    ) return undefined
-
-    try {
-      AOS.init({ duration: 750, easing: 'ease-out-cubic', once: true, offset: 70 })
-      root.classList.add('aos-ready')
-      initialized = true
-    } catch (error) {
-      console.error('Scroll animations could not be initialized.', error)
-      root.classList.remove('aos-ready')
-    }
-
-    return () => {
-      if (!initialized) return
-      root.classList.remove('aos-ready')
-      AOS.refreshHard()
-    }
-  }, [])
-
-  useEffect(() => {
-    if (document.documentElement.classList.contains('aos-ready')) AOS.refreshHard()
-  }, [testimonials])
 
   useEffect(() => {
     const slideCount = testimonials.length + fallbackStorySlides.length
@@ -869,7 +786,7 @@ function HomePage() {
           <div className="site-header__actions">
             <a className="header-phone" href={phoneLink}><Icon name="phone" size={16} /> <span>{phoneNumber}</span></a>
             <a className="header-whatsapp" href={whatsappContactUrl} target="_blank" rel="noreferrer" aria-label="Chat with Cedar Healthcare on WhatsApp"><Icon name="whatsapp" size={19} /><span>WhatsApp</span></a>
-            <PortalLink className="button button--small button--green header-app-link" compact />
+            <a className="button button--small button--green header-app-link" href="#contact">Request care</a>
           </div>
         </div>
       </header>
@@ -892,6 +809,8 @@ function HomePage() {
                       '--hero-image-position-mobile': slide.mobilePosition,
                     }}
                     fetchPriority={index === activeHeroSlide ? 'high' : 'auto'}
+                    loading={index === activeHeroSlide ? 'eager' : 'lazy'}
+                    decoding="async"
                     aria-hidden={index !== activeHeroSlide}
                   />
                 ))}
@@ -901,7 +820,7 @@ function HomePage() {
                   <p className="hero__intro">{heroSlide.description}</p>
                   <div className="hero__actions">
                     <a className="button button--green" href={heroSlide.primaryUrl || '#contact'}>{heroSlide.primaryLabel || 'Let’s talk about care'}</a>
-                    <PortalLink className="button button--outline" label={heroSlide.secondaryLabel} url={heroSlide.secondaryUrl} />
+                    <a className="button button--outline" href={heroSlide.secondaryUrl || '#services'}>{heroSlide.secondaryLabel || 'Explore our services'}</a>
                   </div>
                   <div className="hero__reassurance">
                     <span className="hero__reassurance-icon"><Icon name="heart" size={18} /></span>
@@ -921,7 +840,7 @@ function HomePage() {
         <section className="services section-pad" id="services" data-analytics-section="services">
           <div className="container">
             <div className="section-heading section-heading--center">
-              <p className="eyebrow"><span className="eyebrow__line" /> Home care in Chicago, Illinois</p>
+              <p className="eyebrow"><span className="eyebrow__line" /> Geographic service area: Cook, DuPage, Lake, and Will Counties</p>
               <h2>Daily routines and care<br /><em>that fits real life.</em></h2>
               <p>From everyday assistance to personalized home-care support, Cedar’s services are shaped around each person’s needs, routines, and goals.</p>
             </div>
@@ -993,12 +912,12 @@ function HomePage() {
               <article className="value-card" data-aos={getCardAosAnimation('mission-card')}>
                 <span className="value-card__label">Our mission</span>
                 <h3>Care with purpose.</h3>
-                <p>To provide compassionate, dependable, personalized home-care support that respects each person’s dignity, independence, and everyday goals.</p>
+                <p>To provide strong, dependable, and compassionate care that supports individuals in living safely and independently at home.</p>
               </article>
               <article className="value-card value-card--sage" data-aos={getCardAosAnimation('vision-card')}>
                 <span className="value-card__label">Our vision</span>
                 <h3>A brighter kind of care.</h3>
-                <p>A community where individuals and families can find trusted support at home, delivered with compassion, integrity, and respect.</p>
+                <p>To be a trusted pillar of care in our communities, growing strong roots in service, compassion and excellence.</p>
               </article>
               <div className="about__signoff"><span className="about__signoff-dot" /> Compassionate care. Dignified living.</div>
             </div>
